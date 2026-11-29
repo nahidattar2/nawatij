@@ -42,7 +42,7 @@ table.ent input.sc{text-align:center;font-weight:800}table.ent input.bad{border-
 .lv b{font-weight:800}
 table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{background:#efe9fb;color:var(--p);padding:6px;font-weight:700}table.rt td{padding:5px 6px;border-bottom:1px solid #f0ecf8;text-align:center}table.rt td.t{text-align:right}
 .crd{display:block;font-style:normal;font-size:11.5px;opacity:.85;margin:2px 0 4px}.top .crd{margin-top:4px}.nt td.t{text-align:right}.nt td{white-space:nowrap}.nt td.t{white-space:normal}
-.nw{white-space:nowrap}.rh p.nw{margin-top:2px}.pf{margin-top:18px;padding-top:8px;border-top:1px solid #ddd3ee;text-align:center;font-size:12px;color:#4b2588;font-weight:700}
+.nw{white-space:nowrap}.hd3{display:grid;grid-template-columns:1fr 2fr 1.3fr;gap:6px}.hd3 select{min-width:0}.rh p.nw{margin-top:2px}.pf{margin-top:18px;padding-top:8px;border-top:1px solid #ddd3ee;text-align:center;font-size:12px;color:#4b2588;font-weight:700}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.tw table{min-width:520px}
 html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
 .chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:800}
@@ -82,14 +82,13 @@ html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
    <label>اسم المعلمة<select id="tch"></select></label>
    <label>الاختبار<select id="test"><option>الاختبار التشخيصي</option><option>اختبار الفترة الأولى</option><option>اختبار الفترة الثانية</option><option>الاختبار النهائي</option><option>تقويم قصير</option></select></label>
    <label>الدرجة الكلية<input id="tot" type="number" min="1" value="20"></label>
-   <label>تاريخ الاختبار<input id="dt" type="date" oninput="hjShow()"><small id="hjv" style="color:#4b2588;font-weight:700"></small></label>
+   <label>تاريخ الاختبار (هجري)<input id="dt" type="hidden"><span class="hd3"><select id="hd" onchange="setDt()"></select><select id="hm" onchange="setDt()"></select><select id="hy" onchange="setDt()"></select></span></label>
    <label>الصف<select id="grade"><option>الأول الثانوي</option><option disabled>الثاني الثانوي (لا يوجد بالمدرسة)</option><option disabled>الثالث الثانوي (لا يوجد بالمدرسة)</option></select></label>
   </div></div>
- <div class="card"><h2>رصد الدرجات</h2>
-  <p class="hint">اختاري الفصل فتظهر أسماء طالباته جاهزة، ثم اكتبي درجة كل طالبة (زر Enter ينقلك للطالبة التالية). الغائبة: اكتبي «غ». إذا كانت أغلب الطالبات بالدرجة الكاملة اضغطي «✓ الدرجة الكاملة للجميع» ثم عدّلي درجات من نقصت درجتها فقط. إن كنتِ تدرّسين أكثر من فصل اضغطي «إضافة فصل».</p>
+ <div class="card">
   <div id="classes"></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
-  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ١٥)</span></div>
+  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ١٦)</span></div>
  </div>
  <div class="row noprint"><button class="btn" onclick="tab(2)">عرض التحليل ←</button></div>
 </section>
@@ -130,7 +129,7 @@ function fillTch(keep){const l=SUBJ[$('sub').value]||[];$('tch').innerHTML=(l.le
 function save(){['sub','tch','test','tot','dt','grade','thrR','thrE','dur'].forEach(k=>S[k]=$(k).value);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
   fillSub();if(S.sub&&!SUBJ[S.sub])S.sub='';if(S.grade&&S.grade!=='الأول الثانوي')S.grade='الأول الثانوي';
-  ['sub','test','tot','dt','grade','thrR','thrE','dur'].forEach(k=>{if(S[k]!=null)$(k).value=S[k]});fillTch(S.tch);if(!$('dt').value)$('dt').value=new Date().toISOString().slice(0,10);setTimeout(hjShow,0)}
+  ['sub','test','tot','dt','grade','thrR','thrE','dur'].forEach(k=>{if(S[k]!=null)$(k).value=S[k]});fillTch(S.tch);if(/^\d{4}-\d\d-\d\d$/.test($('dt').value)&&+$('dt').value.slice(0,4)>1900)$('dt').value='';fillDt()}
 document.addEventListener('input',e=>{if(['sub','tch','test','tot','dt','grade'].includes(e.target.id))save()});
 
 /* ---------- كشوف الفصول (مشفّرة برمز المدرسة) ---------- */
@@ -173,8 +172,12 @@ const lvOf=p=>LV.findIndex(l=>p>=l[1]);
 function stats(ok,T){const n=ok.length;if(!n)return null;const sc=ok.map(s=>s.sc);const sum=sc.reduce((a,b)=>a+b,0),avg=sum/n;const sd=Math.sqrt(sc.reduce((a,b)=>a+(b-avg)**2,0)/n);
   const g=[0,0,0,0,0];sc.forEach(v=>g[lvOf(v/T*100)]++);return{n,avg,pct:avg/T*100,max:Math.max(...sc),min:Math.min(...sc),sd,g,pass:Math.round((n-g[4])/n*100)}}
 const f1=x=>AR((Math.round(x*10)/10).toString().replace('.','٫'));
-function HJ(d){if(!d)return'';try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00')).replace('،','').replace(/\s+/g,'\u00a0')}catch(e){return AR(d)}}
-function hjShow(){const h=$('hjv');if(h)h.textContent=HJ($('dt').value)}
+const HM=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+function todayH(){try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date());const g=t=>+p.find(x=>x.type===t).value;return g('year')+'-'+g('month')+'-'+g('day')}catch(e){return'1448-6-1'}}
+function HJ(d){if(!d)return'';let[y,m,dd]=String(d).split('-').map(Number);if(!HM[m-1]||y>1900)return AR(d);return AR(dd)+'\u00a0'+HM[m-1].replace(/ /g,'\u00a0')+'\u00a0'+AR(y)+'\u00a0هـ'}
+function fillDt(){const[y,m,d]=($('dt').value||todayH()).split('-').map(Number);$('hd').innerHTML=Array.from({length:30},(_,i)=>`<option value="${i+1}">${AR(i+1)}</option>`).join('');$('hm').innerHTML=HM.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');$('hy').innerHTML=[1447,1448,1449].map(v=>`<option value="${v}">${AR(v)} هـ</option>`).join('');$('hd').value=d;$('hm').value=m;$('hy').value=y;$('dt').value=y+'-'+m+'-'+d}
+function setDt(){$('dt').value=$('hy').value+'-'+$('hm').value+'-'+$('hd').value;save()}
+function hjShow(){}
 function nameTbl(l,c){if(!l.length)return'<p style="color:#888">لا يوجد</p>';const T=+$('tot').value||1;return`<table class="rt nt"><tr><th>م</th><th>اسم الطالبة</th><th>الفصل</th><th>الدرجة</th><th>النسبة</th></tr>${l.map((s,i)=>`<tr><td>${AR(i+1)}</td><td class="t">${esc(s.name)}</td><td>${esc(s.cls)}</td><td>${f1(s.sc)} / ${AR(T)}</td><td style="color:${c};font-weight:800">${f1(s.sc/T*100)}٪</td></tr>`).join('')}</table>`}
 function pf(){const t=$('tch').value,sb=$('sub').value;return`<div class="pf">المعلمة: ${esc(t||'—')}${sb?' · '+esc(sb):''} · منسقة التحصيل الدراسي: ناهد عطار</div>`}
 function hdr(title){return`<div class="rh"><img src="logo_white.png" alt=""><small>${esc(title)}</small><em class="crd" style="font-size:13px;opacity:1">مدرسة الموهوبات التقنية الثانوية</em><em class="crd">منسقة التحصيل الدراسي: ناهد عطار</em><h3>${esc($('test').value)} – ${esc($('sub').value||'المادة')}</h3><p>الصف ${esc($('grade').value)} · ${esc(S.classes.map(c=>c.cls).join('، '))}</p><p class="nw">تاريخ الاختبار: ${HJ($('dt').value)}</p></div>`}
