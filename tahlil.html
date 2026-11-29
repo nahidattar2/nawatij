@@ -43,6 +43,14 @@ table.ent input.sc{text-align:center;font-weight:800}table.ent input.bad{border-
 table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{background:#efe9fb;color:var(--p);padding:6px;font-weight:700}table.rt td{padding:5px 6px;border-bottom:1px solid #f0ecf8;text-align:center}table.rt td.t{text-align:right}
 .crd{display:block;font-style:normal;font-size:11.5px;opacity:.85;margin:2px 0 4px}.top .crd{margin-top:4px}.nt td.t{text-align:right}.nt td{white-space:nowrap}.nt td.t{white-space:normal}
 .nw{white-space:nowrap}table.ent input.nm{background:#faf8fe;border-color:transparent;color:#2b1d4a;cursor:default}input.sc::placeholder{color:#c9bfdc;opacity:1}table.ent td.s{white-space:nowrap}table.ent td.s input.sc{width:calc(100% - 22px);display:inline-block}.ab{width:20px;text-align:center}.ab{border:0;background:none;color:#b9add0;font:inherit;font-weight:800;font-size:14px;padding:0;cursor:pointer}.ab:active{color:#c0392b}.hd3{display:grid;grid-template-columns:1fr 2fr 1.3fr;gap:6px}.hd3 select{min-width:0}.rh p.nw{margin-top:2px}.pf{margin-top:18px;padding-top:8px;border-top:1px solid #ddd3ee;text-align:center;font-size:12px;color:#4b2588;font-weight:700}
+.chs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chs .wide{grid-column:1/-1}.chs h5{margin:0 0 6px;font-size:13.5px;color:var(--p)}
+.vc{display:flex;align-items:flex-end;gap:8px;height:170px;border-bottom:1.5px solid var(--line);padding:0 4px}
+.vc>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mut);min-width:0}
+.vc>div>i{display:block;width:62%;max-width:70px;border-radius:7px 7px 0 0;min-height:2px}.vc>div>b{color:#2b1d4a;font-size:12.5px;white-space:nowrap}.vc span{margin-top:4px;white-space:nowrap;font-weight:700}
+.vc.gc .gb{display:flex;align-items:flex-end;gap:2px;height:100%;width:100%;justify-content:center}.gb p{margin:0;flex:1;max-width:18px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.gb i{display:block;width:100%;border-radius:4px 4px 0 0;min-height:2px}.gb b{font-size:10.5px;color:#2b1d4a}
+.lgd{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px;font-size:12px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:4px}
+.clh{margin:10px 0 4px;font-weight:800;color:var(--p)}.clh small{color:var(--mut)}
+@media(max-width:760px){.chs{grid-template-columns:1fr}.vc{height:150px}}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.tw table{min-width:520px}
 html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
 .chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:800}
@@ -88,7 +96,7 @@ html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
  <div class="card">
   <div id="classes"></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
-  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ١٨)</span></div>
+  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ١٩)</span></div>
  </div>
  <div class="row noprint"><button class="btn" onclick="tab(2)">عرض التحليل ←</button></div>
 </section>
@@ -179,7 +187,7 @@ function HJ(d){if(!d)return'';let[y,m,dd]=String(d).split('-').map(Number);if(!H
 function fillDt(){const[y,m,d]=($('dt').value||todayH()).split('-').map(Number);$('hd').innerHTML=Array.from({length:30},(_,i)=>`<option value="${i+1}">${AR(i+1)}</option>`).join('');$('hm').innerHTML=HM.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');$('hy').innerHTML=[1447,1448,1449].map(v=>`<option value="${v}">${AR(v)} هـ</option>`).join('');$('hd').value=d;$('hm').value=m;$('hy').value=y;$('dt').value=y+'-'+m+'-'+d}
 function setDt(){$('dt').value=$('hy').value+'-'+$('hm').value+'-'+$('hd').value;save()}
 function hjShow(){}
-function nameTbl(l,c){if(!l.length)return'<p style="color:#888">لا يوجد</p>';const T=+$('tot').value||1;return`<table class="rt nt"><tr><th>م</th><th>اسم الطالبة</th><th>الفصل</th><th>الدرجة</th><th>النسبة</th></tr>${l.map((s,i)=>`<tr><td>${AR(i+1)}</td><td class="t">${esc(s.name)}</td><td>${esc(s.cls)}</td><td>${f1(s.sc)} / ${AR(T)}</td><td style="color:${c};font-weight:800">${f1(s.sc/T*100)}٪</td></tr>`).join('')}</table>`}
+function nameTbl(l,c){if(!l.length)return'<p style="color:#888">لا يوجد</p>';const T=+$('tot').value||1;return`<table class="rt nt"><tr><th>م</th><th>اسم الطالبة</th><th>الدرجة</th><th>النسبة</th></tr>${l.map((s,i)=>`<tr><td>${AR(i+1)}</td><td class="t">${esc(s.name)}</td><td>${f1(s.sc)} / ${AR(T)}</td><td style="color:${c};font-weight:800">${f1(s.sc/T*100)}٪</td></tr>`).join('')}</table>`}
 function pf(){const t=$('tch').value,sb=$('sub').value;return`<div class="pf">المعلمة: ${esc(t||'—')}${sb?' · '+esc(sb):''} · منسقة التحصيل الدراسي: ناهد عطار</div>`}
 function hdr(title){return`<div class="rh"><img src="logo_white.png" alt=""><small>${esc(title)}</small><em class="crd" style="font-size:13px;opacity:1">مدرسة الموهوبات التقنية الثانوية</em><em class="crd">منسقة التحصيل الدراسي: ناهد عطار</em><h3>${esc($('test').value)} – ${esc($('sub').value||'المادة')}</h3><p>الصف ${esc($('grade').value)} · ${esc(S.classes.map(c=>c.cls).join('، '))}</p><p class="nw">تاريخ الاختبار: ${HJ($('dt').value)}</p></div>`}
 function sig(){return''}
@@ -191,6 +199,14 @@ function _rR(){const{T,C,all}=data();const A=stats(all,T);
   const lvRows=LV.map((l,i)=>`<div class="lv"><span><b style="color:${l[2]}">${l[0]}</b></span><div class="bar"><i style="width:${A.g[i]/A.n*100}%;background:${l[2]}"></i></div><span><b>${AR(A.g[i])}</b> (${AR(Math.round(A.g[i]/A.n*100))}٪)</span></div>`).join('');
   const bins=[0,1,2,3,4,5,6,7,8,9].map(i=>all.filter(s=>Math.min(9,Math.floor(s.p/10))===i).length);const bm=Math.max(...bins,1);
   const hist=bins.map((b,i)=>`<div><b>${b?AR(b):''}</b><i style="height:${b/bm*85}%"></i>${AR(i*10)}</div>`).join('');
+  const CS=C.map(c=>({cls:c.cls,s:stats(c.ok,T)})).filter(x=>x.s);
+  const vb=(it,mx)=>`<div class="vc">${it.map(x=>`<div><b>${x.t}</b><i style="height:${mx?x.v/mx*82:0}%;background:${x.c}"></i><span>${esc(x.l)}</span></div>`).join('')}</div>`;
+  const ch1=vb(CS.map(x=>({l:x.cls,v:x.s.pct,t:f1(x.s.pct)+'٪',c:'#5b33a8'})).concat(CS.length>1?[{l:'الإجمالي',v:A.pct,t:f1(A.pct)+'٪',c:'#1f9d6a'}]:[]),100);
+  const gm=Math.max(1,...CS.flatMap(x=>x.s.g));
+  const ch2=`<div class="vc gc">${CS.map(x=>`<div><div class="gb">${x.s.g.map((v,i)=>`<p><b>${v?AR(v):''}</b><i style="height:${v/gm*82}%;background:${LV[i][2]}"></i></p>`).join('')}</div><span>${esc(x.cls)}</span></div>`).join('')}</div><div class="lgd">${LV.map(l=>`<span><i style="background:${l[2]}"></i>${l[0]}</span>`).join('')}</div>`;
+  const ch3=vb(LV.map((l,i)=>({l:l[0],v:A.g[i]/A.n*100,t:AR(Math.round(A.g[i]/A.n*1000)/10).replace('.','٫')+'٪',c:l[2]})),Math.max(...A.g)/A.n*100*1.1);
+  const charts=`<div class="sec"><h4>📊 التحليل الإحصائي بالرسم</h4><div class="chs"><div><h5>نسبة التحصيل لكل فصل</h5>${ch1}</div><div><h5>توزيع التقديرات في كل فصل (عدد الطالبات)</h5>${ch2}</div><div class="wide"><h5>النسبة الإجمالية لكل تقدير</h5>${ch3}</div></div></div>`;
+  const byCls=(l,c)=>{if(!l.length)return'<p style="color:#888">لا يوجد</p>';return CS.map(x=>{const k=l.filter(s=>s.cls===x.cls);return k.length?`<div class="clh">${esc(x.cls)} <small>(${AR(k.length)})</small></div>${nameTbl(k,c)}`:''}).join('')};
   const ct=C.map(c=>{const s=stats(c.ok,T);return s?`<tr><td class="t"><b>${esc(c.cls)}</b></td><td>${AR(c.st.length)}</td><td>${AR(s.n)}</td><td>${f1(s.avg)}</td><td><b>${f1(s.pct)}٪</b></td><td>${f1(s.max)}</td><td>${f1(s.min)}</td>${s.g.map(x=>`<td>${AR(x)}</td>`).join('')}<td>${AR(s.pass)}٪</td></tr>`:''}).join('');
   const top=all.filter(s=>s.p>=90).sort((a,b)=>b.sc-a.sc),low=all.filter(s=>s.p<65).sort((a,b)=>a.sc-b.sc);
   const cs=C.map(c=>({c:c.cls,s:stats(c.ok,T)})).filter(x=>x.s).sort((a,b)=>b.s.pct-a.s.pct);
@@ -205,8 +221,9 @@ function _rR(){const{T,C,all}=data();const A=stats(all,T);
   <div class="kp"><div><b>${AR(A.n)}</b><span>طالبة مختبرة</span></div><div><b>${f1(A.avg)}</b><span>المتوسط من ${AR(T)}</span></div><div><b>${f1(A.pct)}٪</b><span>نسبة التحصيل</span></div><div><b class="g">${AR(A.pass)}٪</b><span>نسبة النجاح</span></div><div><b>${f1(A.max)} / ${f1(A.min)}</b><span>أعلى / أدنى درجة</span></div><div><b>${f1(A.sd)}</b><span>الانحراف المعياري</span></div></div>
   <div class="two"><div class="sec"><h4>توزيع التقديرات</h4>${lvRows}</div><div class="sec"><h4>توزيع النسب المئوية للدرجات</h4><div class="hist">${hist}</div></div></div>
   ${C.length?`<div class="sec"><h4>نتائج الفصول</h4><div class="tw"><table class="rt"><tr><th>الفصل</th><th>العدد</th><th>المختبرات</th><th>المتوسط</th><th>التحصيل</th><th>أعلى</th><th>أدنى</th>${LV.map(l=>`<th style="color:${l[2]}">${l[0]}</th>`).join('')}<th>النجاح</th></tr>${ct}</table></div></div>`:''}
-  <div class="sec"><h4>🌟 المتفوقات (٩٠٪ فأعلى): ${AR(top.length)}</h4>${nameTbl(top,'#1f9d6b')}</div>
-  <div class="sec"><h4>🎯 بحاجة إلى خطة علاجية (أقل من ٦٥٪): ${AR(low.length)}</h4>${nameTbl(low,'#c0392b')}</div>
+  ${charts}
+  <div class="sec"><h4>🌟 المتفوقات (٩٠٪ فأعلى): ${AR(top.length)}</h4>${byCls(top,'#1f9d6b')}</div>
+  <div class="sec"><h4>🎯 بحاجة إلى خطة علاجية (أقل من ٦٥٪): ${AR(low.length)}</h4>${byCls(low,'#c0392b')}</div>
   <div class="sec"><h4>القراءة والتوصيات</h4><ul class="rec">${rec.map(r=>`<li>${r}</li>`).join('')}</ul></div>
   <p class="hint" style="margin-top:8px">سلّم التقديرات: ممتاز ٩٠٪ فأعلى · جيد جدًا ٨٠–٨٩ · جيد ٦٥–٧٩ · مقبول ٥٠–٦٤ · ضعيف أقل من ٥٠٪.</p>${sig()}`}
 /* ---------- الخطة ---------- */
