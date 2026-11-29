@@ -86,10 +86,15 @@ html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
   .pv{display:block}.ed{display:none!important}
   ::placeholder{color:transparent}
 }
+/* تكبير النص الرمادي درجتين */
+.hint{font-size:15.5px!important}label{font-size:15.5px!important}table.ent th{font-size:15px!important}table.ent td.n{font-size:15px!important}
+.kp span{font-size:14.5px!important}.cap{font-size:14px!important}.skh span{font-size:14px!important}.dl span{font-size:15px!important}
+.skc h6{font-size:15px!important}.clh small{font-size:15px}.ft tr.off td{font-size:15px}.crd{font-size:13.5px!important}.steps button{color:var(--mut)}
+@media print{.kp span{font-size:12.5px!important}.crd{font-size:12px!important}}
 </style>
 </head>
 <body>
-<div class="top"><div class="in"><img src="logo_white.png" alt=""><h1>تحليل نتائج الاختبار والخطة العلاجية</h1><p>مدرسة الموهوبات التقنية الثانوية · مكة المكرمة · ١٤٤٨هـ</p><small class="crd">منسقة التحصيل الدراسي: ناهد عطار</small></div></div>
+<div class="top"><div class="in"><img src="logo_white.png" alt=""><h1>تحليل نتائج الاختبار والخطة العلاجية</h1><p>مدرسة الموهوبات التقنية الثانوية · مكة المكرمة · ١٤٤٨هـ</p><small class="crd">منسقة التحصيل الدراسي: ناهد علي عطار</small></div></div>
 <div class="steps noprint"><button id="t1" class="on" onclick="tab(1)"><b>١</b>رصد الدرجات</button><button id="t2" onclick="tab(2)"><b>٢</b>تقرير التحليل</button><button id="t3" onclick="tab(3)"><b>٣</b>الخطة العلاجية والإثرائية</button></div>
 <div class="wrap">
 
@@ -107,7 +112,7 @@ html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
  <div class="card">
   <div id="classes"></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
-  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٢٥)</span></div>
+  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٢٦)</span></div>
  </div>
  <div class="row noprint"><button class="btn" onclick="tab(2)">عرض التحليل ←</button></div>
 </section>
@@ -142,7 +147,7 @@ let S={classes:[{cls:'أولى ١',rows:[]}],skills:[{sk:'',st:[]}],enr:[],follo
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const AR=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function num(v){v=String(v??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.');if(v===''||/^غ/.test(v))return null;const x=parseFloat(v);return isNaN(x)?null:x}
-const SUBJ={'الرياضيات':['ناهد عطار'],'الكيمياء':['أفنان الشريف'],'الأحياء':['أريج العبادي'],'اللغة الإنجليزية':['أشواق عبد الحليم'],'القرآن الكريم وتفسيره':['وفاء هزازي'],'الكفايات اللغوية':['مسفرة المدعاني'],'التفكير الناقد':['سحر الحارثي','سهام الزهراني'],'البايثون':['غرام','أروى رضوي'],'الأمن السيبراني':['غرام']};
+const SUBJ={'الرياضيات':['ناهد علي عطار'],'الكيمياء':['أفنان الشريف'],'الأحياء':['أريج العبادي'],'اللغة الإنجليزية':['أشواق عبد الحليم'],'القرآن الكريم وتفسيره':['وفاء هزازي'],'الكفايات اللغوية':['مسفرة المدعاني'],'التفكير الناقد':['سحر الحارثي','سهام الزهراني'],'البايثون':['غرام','أروى رضوي'],'الأمن السيبراني':['غرام']};
 function fillSub(){$('sub').innerHTML='<option value="">— اختاري المادة —</option>'+Object.keys(SUBJ).map(k=>`<option>${k}</option>`).join('')}
 function fillTch(keep){const l=SUBJ[$('sub').value]||[];$('tch').innerHTML=(l.length>1||!l.length?'<option value="">— اختاري اسمك —</option>':'')+l.map(t=>`<option>${t}</option>`).join('');if(keep&&l.includes(keep))$('tch').value=keep;save()}
 function save(){['sub','tch','test','tot','dt','grade','thrR','thrE','dur'].forEach(k=>S[k]=$(k).value);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -203,7 +208,7 @@ function pf(){const t=$('tch').value,sb=$('sub').value;return`<div class="pf">م
 function grp(l,c){if(!l.length)return'<p style="color:#888">لا يوجد</p>';return CLS.map(k=>{const x=l.filter(s=>s.cls===k);return x.length?`<div class="clh">${esc(k)} <small>(${AR(x.length)})</small></div>${nameTbl(x,c)}`:''}).join('')}
 function donut(A){const r=54,C=2*Math.PI*r;let off=0;const seg=A.g.map((v,i)=>{if(!v)return'';const L=v/A.n*C;const h=`<circle r="${r}" cx="70" cy="70" fill="none" stroke="${LV[i][2]}" stroke-width="26" stroke-dasharray="${L} ${C-L}" stroke-dashoffset="${-off}"/>`;off+=L;return h}).join('');
  return`<div class="dn"><svg viewBox="0 0 140 140" width="190" height="190"><g transform="rotate(-90 70 70)"><circle r="${r}" cx="70" cy="70" fill="none" stroke="#f1ecfa" stroke-width="26"/>${seg}</g><text x="70" y="66" text-anchor="middle" font-size="22" font-weight="800" fill="#4b2588">${AR(A.n)}</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="#7a6f93">طالبة</text></svg><div class="dl">${LV.map((l,i)=>`<div><i style="background:${l[2]}"></i><b style="color:${l[2]}">${l[0]}</b><span>${AR(A.g[i])} طالبة</span><em>${AR(Math.round(A.g[i]/A.n*1000)/10).replace('.','٫')}٪</em></div>`).join('')}</div></div>`}
-function hdr(title){return`<div class="rh"><img src="logo_white.png" alt=""><small>${esc(title)}</small><em class="crd" style="font-size:13px;opacity:1">مدرسة الموهوبات التقنية الثانوية</em><em class="crd">منسقة التحصيل الدراسي: ناهد عطار</em><h3>${esc($('test').value)} – ${esc($('sub').value||'المادة')}</h3><p>الصف ${esc($('grade').value)} · ${esc(S.classes.map(c=>c.cls).join('، '))}</p><p class="nw">تاريخ الاختبار: ${HJ($('dt').value)}</p></div>`}
+function hdr(title){return`<div class="rh"><img src="logo_white.png" alt=""><small>${esc(title)}</small><em class="crd" style="font-size:13px;opacity:1">مدرسة الموهوبات التقنية الثانوية</em><em class="crd">منسقة التحصيل الدراسي: ناهد علي عطار</em><h3>${esc($('test').value)} – ${esc($('sub').value||'المادة')}</h3><p>الصف ${esc($('grade').value)} · ${esc(S.classes.map(c=>c.cls).join('، '))}</p><p class="nw">تاريخ الاختبار: ${HJ($('dt').value)}</p></div>`}
 function sig(){return''}
 /* ---------- التقرير ---------- */
 function renderReport(){_rR();if($('report').querySelector('table,.kp,.sec'))$('report').insertAdjacentHTML('beforeend',pf())}
