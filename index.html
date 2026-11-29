@@ -571,7 +571,7 @@ function qudratView(s,sub){
 let STATS=null,PLANS=null,STERR=false;const PANELS={},STSEL={};
 const LV=[['ممتاز','#1f9d6a'],['جيد جدًا','#5aa9e6'],['جيد','#7a5ae0'],['مقبول','#f0a830'],['ضعيف','#e05a5a']];
 const TORD=['التشخيصي','الفترة الأولى','الفترة الثانية','النهائي'];
-const nz=v=>{const x=parseFloat(String(v==null?'':v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));return isNaN(x)?0:x};
+const nz=v=>{const x=parseFloat(String(v==null?'':v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(/[٬,]/g,''));return isNaN(x)?0:x};
 function gviz(sheet){return new Promise((res,rej)=>{const cb='gv'+Math.random().toString(36).slice(2);const sc=document.createElement('script');
   const t=setTimeout(()=>{delete window[cb];sc.remove();rej('timeout')},15000);
   window[cb]=j=>{clearTimeout(t);delete window[cb];sc.remove();try{const L=j.table.cols.map(c=>(c.label||'').trim());res(j.table.rows.map(r=>{const o={};L.forEach((k,i)=>{const c=r.c[i];o[k]=c?(c.v!=null?c.v:c.f):''});return o}))}catch(e){rej(e)}};
@@ -603,17 +603,17 @@ function statsRender(id){const c=PANELS[id];
   const A=agg(totRows);if(!A.N)return`<div class="stp">${head}${chips}<div class="st-empty">لا توجد أرقام لهذا الاختبار بعد.</div></div>`;
   const ti=tests.indexOf(T),prev=ti>0?tests.slice(0,ti).reverse().find(t=>all.some(r=>r.test===t)):null;let gain='';
   if(prev){const keys=new Set(totRows.map(r=>r.sub));let p=all.filter(r=>r.test===prev&&r.cls==='الكل'&&keys.has(r.sub));if(!p.length)p=all.filter(r=>r.test===prev&&keys.has(r.sub));const P=agg(p);if(P.N){const d=A.avg-P.avg;gain=`<small class="${d>=0?'st-up':'st-dn'}">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)}٪ عن ${esc(prev)}</small>`}}
-  const top=Math.round((A.G[0]+A.G[1])/A.N*100),low=Math.round(A.G[4]/A.N*100);
-  let deg=0;const gs=A.G.reduce((a,b)=>a+b,0)||1;const donut='conic-gradient('+A.G.map((g,i)=>{const a=deg;deg+=g/gs*360;return`${LV[i][1]} ${a}deg ${deg}deg`}).join(',')+')';
+  const GS=A.G.reduce((a,b)=>a+b,0);const top=GS?Math.round((A.G[0]+A.G[1])/GS*100)+'٪':'—',low=GS?Math.round(A.G[4]/GS*100)+'٪':'—';
+  let deg=0;const gs=GS||1;const donut=!GS?'conic-gradient(#ddd6ee 0deg 360deg)':'conic-gradient('+A.G.map((g,i)=>{const a=deg;deg+=g/gs*360;return`${LV[i][1]} ${a}deg ${deg}deg`}).join(',')+')';
   const name=r=>c.group==='cls'?r.cls:r.sub;
-  const bars=grpRows.map(r=>`<div class="st-row"><div class="st-n">${esc(name(r))}</div><div class="st-bar">${r.g.map((g,i)=>g?`<i style="width:${g/(r.g.reduce((a,b)=>a+b,0)||1)*100}%;background:${LV[i][1]}" title="${LV[i][0]}: ${g}"></i>`:'').join('')}</div><div class="st-a">${r.avg.toFixed(1)}٪</div></div>`).join('');
+  const bars=grpRows.map(r=>`<div class="st-row"><div class="st-n">${esc(name(r))}</div><div class="st-bar">${!r.g.some(Boolean)?'<i style="width:100%;background:#e7e2f3" title="توزيع المستويات غير متوفر في ملف المعلمة"></i>':''}${r.g.map((g,i)=>g?`<i style="width:${g/(r.g.reduce((a,b)=>a+b,0)||1)*100}%;background:${LV[i][1]}" title="${LV[i][0]}: ${g}"></i>`:'').join('')}</div><div class="st-a">${r.avg.toFixed(1)}٪</div></div>`).join('');
   let ins='';if(grpRows.length>1){const so=grpRows.slice().sort((a,b)=>b.avg-a.avg);ins=`<div class="st-ins"><span>⭐ الأعلى تحصيلًا: <b>${esc(name(so[0]))}</b> (${so[0].avg.toFixed(1)}٪)</span><span>⚠️ الأكثر حاجة للدعم: <b>${esc(name(so[so.length-1]))}</b> (${so[so.length-1].avg.toFixed(1)}٪)</span></div>`}
   let trend='';const tt=tests.filter(t=>all.some(r=>r.test===t));
   if(c.trend&&tt.length>1){trend=`<div class="st-tr"><div class="st-cap">تطور متوسط التحصيل عبر الاختبارات</div><div class="st-trb">${tt.map(t=>{const p=all.filter(r=>r.test===t&&r.cls==='الكل');const X=agg(p.length?p:all.filter(r=>r.test===t));return`<div class="${t===T?'on':''}"><b>${X.avg.toFixed(1)}٪</b><i style="height:${Math.max(6,X.avg)}%"></i><span>${esc(t)}</span></div>`}).join('')}</div></div>`}
   const notes=[...new Set(cur.map(r=>r.note).filter(Boolean))];
   const k1=c.group==='cls'?`<div><b>${grpRows.length||1}</b><span>فصول</span></div>`:`<div><b>${grpRows.length}</b><span>مواد</span></div>`;
   return`<div class="stp">${head}${chips}${notes.length?`<div class="st-note">${notes.map(esc).join(' · ')}</div>`:''}
-  <div class="st-k">${k1}<div><b>${A.N}</b><span>طالبة مختبرة</span></div><div><b>${A.avg.toFixed(1)}٪</b><span>متوسط التحصيل</span>${gain}</div><div><b class="g">${top}٪</b><span>ممتاز وجيد جدًا</span></div><div><b class="r">${low}٪</b><span>بحاجة إلى علاج (ضعيف)</span></div></div>
+  <div class="st-k">${k1}<div><b>${A.N}</b><span>طالبة مختبرة</span></div><div><b>${A.avg.toFixed(1)}٪</b><span>متوسط التحصيل</span>${gain}</div><div><b class="g">${top}</b><span>ممتاز وجيد جدًا</span></div><div><b class="r">${low}</b><span>بحاجة إلى علاج (ضعيف)</span></div></div>
   <div class="st-g"><div class="st-d"><div class="dn" style="background:${donut}"><span><b>${A.avg.toFixed(0)}٪</b>المتوسط</span></div><div class="st-lg">${LV.map((l,i)=>`<span><i style="background:${l[1]}"></i>${l[0]} <b>${A.G[i]}</b></span>`).join('')}</div></div>
   <div class="st-rows"><div class="st-cap">توزيع المستويات ومتوسط التحصيل لكل ${c.group==='cls'?'فصل':(c.groupLabel||'مادة')}</div>${bars||'<div class="st-empty">—</div>'}</div></div>${trend}${ins}</div>`}
 function plansBox(title,rows){
