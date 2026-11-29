@@ -80,7 +80,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{backgr
    <label>الصف<input id="grade" value="الأول الثانوي"></label>
   </div></div>
  <div class="card"><h2>رصد الدرجات</h2>
-  <div class="row" style="margin-bottom:10px"><button class="btn green" onclick="fillAll()">📋 تجهيز الفصول الثلاثة بأسماء الطالبات</button></div><p class="hint">اضغطي الزر الأخضر فتُجهَّز جداول أولى ١ و٢ و٣ بأسماء الطالبات كما في كشوف الفصول، ثم اكتبي الدرجات فقط (Enter ينقلك للطالبة التالية). ويمكن أيضًا: لكل فصل جدول. اكتبي الاسم والدرجة، أو الصقي عمودين من Excel أو نور في المربع (الاسم ثم الدرجة) واضغطي «إدراج». الغائبة: اكتبي «غ» أو اتركي الدرجة فارغة.</p>
+  <div class="row" style="margin-bottom:10px"><span style="font-weight:800;color:var(--p)">فصولي:</span><span class="chk" id="mycls"><label><input type="checkbox" value="أولى ١" checked>أولى ١</label><label><input type="checkbox" value="أولى ٢" checked>أولى ٢</label><label><input type="checkbox" value="أولى ٣" checked>أولى ٣</label></span><button class="btn green" onclick="fillAll()">📋 تجهيز فصولي بأسماء الطالبات</button></div><p class="hint">حدّدي الفصول التي تدرّسينها ثم اضغطي الزر الأخضر، فتُجهَّز جداولها بأسماء الطالبات كما في كشوف الفصول، ثم اكتبي الدرجات فقط (Enter ينقلك للطالبة التالية). ويمكن أيضًا: لكل فصل جدول. اكتبي الاسم والدرجة، أو الصقي عمودين من Excel أو نور في المربع (الاسم ثم الدرجة) واضغطي «إدراج». الغائبة: اكتبي «غ» أو اتركي الدرجة فارغة.</p>
   <div id="classes"></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
   <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة.</div>
@@ -135,9 +135,11 @@ async function getRoster(){if(ROSTER)return ROSTER;let pin='';try{pin=localStora
 async function fillNames(ci){const R=await getRoster();if(!R)return;const c=S.classes[ci];const names=R[c.cls];if(!names){alert('لا يوجد كشف لهذا الفصل');return}
   const old={};c.rows.forEach(r=>{if(r[0].trim())old[r[0].trim()]=r[1]});c.rows=names.map(n=>[n,old[n]??'']);save();renderClasses();
   const f=document.querySelector('#classes .cls:nth-child('+(ci+1)+') input.sc');if(f)f.focus()}
-async function fillAll(){const R=await getRoster();if(!R)return;const have=S.classes.map(c=>c.cls);Object.keys(R).forEach(k=>{if(!have.includes(k))S.classes.push({cls:k,rows:[]})});
-  S.classes=S.classes.filter(c=>c.rows.some(r=>r[0].trim()||String(r[1]).trim())||R[c.cls]);S.classes.sort((a,b)=>CLS.indexOf(a.cls)-CLS.indexOf(b.cls));
-  for(let i=0;i<S.classes.length;i++){const c=S.classes[i];if(R[c.cls]){const old={};c.rows.forEach(r=>{if(r[0].trim())old[r[0].trim()]=r[1]});c.rows=R[c.cls].map(n=>[n,old[n]??''])}}save();renderClasses()}
+async function fillAll(){const mine=[...document.querySelectorAll('#mycls input:checked')].map(i=>i.value);if(!mine.length){alert('اختاري فصلًا واحدًا على الأقل');return}
+  const R=await getRoster();if(!R)return;
+  S.classes=S.classes.filter(c=>mine.includes(c.cls)||c.rows.some(r=>String(r[1]).trim()));mine.forEach(k=>{if(!S.classes.some(c=>c.cls===k))S.classes.push({cls:k,rows:[]})});
+  S.classes.sort((a,b)=>CLS.indexOf(a.cls)-CLS.indexOf(b.cls));
+  S.classes.forEach(c=>{if(R[c.cls]&&mine.includes(c.cls)){const old={};c.rows.forEach(r=>{if(r[0].trim())old[r[0].trim()]=r[1]});c.rows=R[c.cls].map(n=>[n,old[n]??''])}});save();renderClasses()}
 /* ---------- الرصد ---------- */
 function renderClasses(){$('classes').innerHTML=S.classes.map((c,ci)=>{
   if(c.rows.length<5)while(c.rows.length<5)c.rows.push(['','']);
