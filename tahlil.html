@@ -32,8 +32,8 @@ table.ent input.sc{text-align:center;font-weight:800}table.ent input.bad{border-
 .note{background:#fff8e6;border:1px solid #f3dfa8;color:#7a5600;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:10px}
 /* ===== التقرير ===== */
 .sheet{background:#fff;border-radius:16px;border:1.5px solid var(--line);padding:22px;margin-bottom:16px}
-.rh{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,#43207f,#4b2588 75%,#7a46a2);color:#fff;border-radius:14px;padding:12px 18px}
-.rh small{color:#e6dcff;font-weight:700}.rh h3{margin:0;font-size:22px;font-weight:800}.rh p{margin:0;font-size:13px;color:#e6dcff}.rh img{height:52px;background:#fff;border-radius:10px;padding:4px 9px}
+.rh{text-align:center;background:linear-gradient(180deg,#43207f,#4b2588 75%,#7a46a2);color:#fff;border-radius:14px;padding:14px 18px}.rh small{display:block}
+.rh small{color:#e6dcff;font-weight:700}.rh h3{margin:0;font-size:22px;font-weight:800}.rh p{margin:0;font-size:13px;color:#e6dcff}.rh img{height:38px;display:block;margin:0 auto 8px}
 .kp{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}.kp div{border:1.5px solid var(--line);border-radius:12px;text-align:center;padding:8px 4px}
 .kp b{display:block;font-size:22px;font-weight:800;color:var(--p)}.kp span{font-size:12.5px;color:var(--mut)}.kp b.g{color:var(--g)}.kp b.r{color:var(--r)}
 .sec{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;break-inside:avoid}.sec h4{margin:0 0 8px;color:var(--p);font-size:16px;font-weight:800}
@@ -41,6 +41,8 @@ table.ent input.sc{text-align:center;font-weight:800}table.ent input.bad{border-
 .lv{display:grid;grid-template-columns:90px 1fr 70px;gap:8px;align-items:center;margin:5px 0;font-size:14px}.lv .bar{height:16px;background:#f0edf7;border-radius:8px;overflow:hidden}.lv .bar i{display:block;height:100%;border-radius:8px}
 .lv b{font-weight:800}
 table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{background:#efe9fb;color:var(--p);padding:6px;font-weight:700}table.rt td{padding:5px 6px;border-bottom:1px solid #f0ecf8;text-align:center}table.rt td.t{text-align:right}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.tw table{min-width:520px}
+html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
 .chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:800}
 .names{display:flex;flex-wrap:wrap;gap:6px}.names span{background:#f3effc;border-radius:8px;padding:3px 9px;font-size:13px}
 .hist{display:flex;align-items:flex-end;gap:6px;height:120px;border-bottom:1.5px solid var(--line);padding:0 4px}.hist div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11.5px;color:var(--mut)}.hist i{display:block;width:70%;background:var(--p2);border-radius:6px 6px 0 0;min-height:2px}.hist b{color:var(--p);font-size:12.5px}
@@ -51,8 +53,9 @@ table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{backgr
 .pl-t input,.pl-t select,.pl-t textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:6px;font-size:14px;background:#fff}
 .chk{display:flex;flex-wrap:wrap;gap:6px}.chk label{display:flex;align-items:center;gap:5px;background:#f6f3fc;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;color:var(--ink);font-weight:600;cursor:pointer}.chk label input{margin:0;width:auto}
 .pv{display:none}
-@media(max-width:760px){table.ent td.s{width:70px}table.ent td.x{width:22px}table.ent td.n{width:22px}table.ent input{font-size:14px;padding:7px 6px}.kp{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.steps button{font-size:13px;padding:10px 4px}.top h1{font-size:20px}.top img{height:40px}}
+@media(max-width:760px){.kp{grid-template-columns:repeat(2,1fr)!important}.sheet{padding:12px}.rh h3{font-size:18px}table.rt{font-size:12px}table.rt th,table.rt td{padding:4px 3px}.pl-t,.pl-t tbody,.pl-t tr,.pl-t td{display:block;width:100%!important}.pl-t tr:first-child{display:none}.pl-t td{border:0;padding:4px 0}.pl-t tr{border-bottom:1px solid var(--line);padding:6px 0}table.ent td.s{width:70px}table.ent td.x{width:22px}table.ent td.n{width:22px}table.ent input{font-size:14px;padding:7px 6px}.kp{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.steps button{font-size:13px;padding:10px 4px}.top h1{font-size:20px}.top img{height:40px}}
 @media print{
+  .tw{overflow:visible}.tw table{min-width:0}html,body{overflow:visible}
   @page{size:A4;margin:10mm}
   body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .top,.steps,.noprint,.card{display:none!important}.wrap{margin:0;padding:0;max-width:none}
@@ -83,7 +86,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{backgr
   <p class="hint">اختاري الفصل فتظهر أسماء طالباته جاهزة، ثم اكتبي درجة كل طالبة (زر Enter ينقلك للطالبة التالية). الغائبة: اكتبي «غ». إذا كانت أغلب الطالبات بالدرجة الكاملة اضغطي «✓ الدرجة الكاملة للجميع» ثم عدّلي درجات من نقصت درجتها فقط. إن كنتِ تدرّسين أكثر من فصل اضغطي «إضافة فصل».</p>
   <div id="classes"></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
-  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٩)</span></div>
+  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ١١)</span></div>
  </div>
  <div class="row noprint"><button class="btn" onclick="tab(2)">عرض التحليل ←</button></div>
 </section>
@@ -140,9 +143,9 @@ function renderClasses(){$('classes').innerHTML=S.classes.map((c,ci)=>{
   return`<div class="cls"><div class="cls-h"><select onchange="S.classes[${ci}].cls=this.value;S.classes[${ci}].rows=[];save();fillNames(${ci})">${CLS.map(x=>`<option ${x===c.cls?'selected':''}>${x}</option>`).join('')}</select>
   <span class="hint" style="margin:0" id="cnt${ci}"></span><button class="del" title="حذف الفصل" onclick="if(confirm('حذف هذا الفصل؟')){S.classes.splice(${ci},1);save();renderClasses()}">🗑</button></div>
   
-  <table class="ent"><tr><th></th><th>اسم الطالبة</th><th>الدرجة</th><th></th></tr>
+  <div class="row" style="margin-bottom:8px"><button class="btn green" onclick="fullMark(${ci})">✓ الدرجة الكاملة للجميع</button></div><table class="ent"><tr><th></th><th>اسم الطالبة</th><th>الدرجة</th><th></th></tr>
   ${c.rows.map((r,ri)=>`<tr><td class="n">${AR(ri+1)}</td><td><input value="${esc(r[0])}" oninput="S.classes[${ci}].rows[${ri}][0]=this.value;save()"></td><td class="s"><input class="sc" inputmode="decimal" value="${esc(r[1])}" oninput="setSc(${ci},${ri},this)" onkeydown="nextSc(event,this)"></td><td class="x"><button class="del" onclick="S.classes[${ci}].rows.splice(${ri},1);save();renderClasses()">×</button></td></tr>`).join('')}</table>
-  <div class="row" style="margin-top:6px"><button class="btn green" onclick="fullMark(${ci})">✓ الدرجة الكاملة للجميع</button><button class="btn ghost" onclick="S.classes[${ci}].rows.push(['','']);save();renderClasses()">＋ طالبة</button></div></div>`}).join('');
+  <div class="row" style="margin-top:6px"><button class="btn ghost" onclick="S.classes[${ci}].rows.push(['','']);save();renderClasses()">＋ طالبة</button></div></div>`}).join('');
   S.classes.forEach((c,ci)=>updCnt(ci));document.querySelectorAll('input.sc').forEach(validate)}
 function updCnt(ci){const c=S.classes[ci];const t=c.rows.filter(r=>num(r[1])!=null).length,a=c.rows.filter(r=>r[0].trim()&&num(r[1])==null).length;const el=$('cnt'+ci);if(el)el.textContent=`مرصود: ${AR(t)}${a?` · لم تُرصد بعد أو غائبة: ${AR(a)}`:''}`}
 function validate(inp){const v=num(inp.value),T=+$('tot').value||0;inp.classList.toggle('bad',v!=null&&(v<0||v>T))}
@@ -163,7 +166,7 @@ const lvOf=p=>LV.findIndex(l=>p>=l[1]);
 function stats(ok,T){const n=ok.length;if(!n)return null;const sc=ok.map(s=>s.sc);const sum=sc.reduce((a,b)=>a+b,0),avg=sum/n;const sd=Math.sqrt(sc.reduce((a,b)=>a+(b-avg)**2,0)/n);
   const g=[0,0,0,0,0];sc.forEach(v=>g[lvOf(v/T*100)]++);return{n,avg,pct:avg/T*100,max:Math.max(...sc),min:Math.min(...sc),sd,g,pass:Math.round((n-g[4])/n*100)}}
 const f1=x=>AR((Math.round(x*10)/10).toString().replace('.','٫'));
-function hdr(title){return`<div class="rh"><div><small>${esc(title)}</small><h3>${esc($('test').value)} – ${esc($('sub').value||'المادة')}</h3><p>الصف ${esc($('grade').value)} · ${esc(S.classes.map(c=>c.cls).join('، '))} · ${AR($('dt').value.split('-').reverse().join('/'))}</p></div><img src="logo_t.png" alt=""></div>`}
+function hdr(title){return`<div class="rh"><img src="logo_white.png" alt=""><small>${esc(title)}</small><h3>${esc($('test').value)} – ${esc($('sub').value||'المادة')}</h3><p>الصف ${esc($('grade').value)} · ${esc(S.classes.map(c=>c.cls).join('، '))} · ${AR($('dt').value.split('-').reverse().join('/'))}</p></div>`}
 function sig(){return''}
 /* ---------- التقرير ---------- */
 function renderReport(){const{T,C,all}=data();const A=stats(all,T);
@@ -185,7 +188,7 @@ function renderReport(){const{T,C,all}=data();const A=stats(all,T);
   $('report').innerHTML=`${hdr('تقرير تحليل نتائج الاختبار')}
   <div class="kp"><div><b>${AR(A.n)}</b><span>طالبة مختبرة</span></div><div><b>${f1(A.avg)}</b><span>المتوسط من ${AR(T)}</span></div><div><b>${f1(A.pct)}٪</b><span>نسبة التحصيل</span></div><div><b class="g">${AR(A.pass)}٪</b><span>نسبة النجاح</span></div><div><b>${f1(A.max)} / ${f1(A.min)}</b><span>أعلى / أدنى درجة</span></div><div><b>${f1(A.sd)}</b><span>الانحراف المعياري</span></div></div>
   <div class="two"><div class="sec"><h4>توزيع التقديرات</h4>${lvRows}</div><div class="sec"><h4>توزيع النسب المئوية للدرجات</h4><div class="hist">${hist}</div></div></div>
-  ${C.length?`<div class="sec"><h4>نتائج الفصول</h4><table class="rt"><tr><th>الفصل</th><th>العدد</th><th>المختبرات</th><th>المتوسط</th><th>التحصيل</th><th>أعلى</th><th>أدنى</th>${LV.map(l=>`<th style="color:${l[2]}">${l[0]}</th>`).join('')}<th>النجاح</th></tr>${ct}</table></div>`:''}
+  ${C.length?`<div class="sec"><h4>نتائج الفصول</h4><div class="tw"><table class="rt"><tr><th>الفصل</th><th>العدد</th><th>المختبرات</th><th>المتوسط</th><th>التحصيل</th><th>أعلى</th><th>أدنى</th>${LV.map(l=>`<th style="color:${l[2]}">${l[0]}</th>`).join('')}<th>النجاح</th></tr>${ct}</table></div></div>`:''}
   <div class="two"><div class="sec"><h4>🌟 المتفوقات (٩٠٪ فأعلى): ${AR(top.length)}</h4><div class="names">${top.map(s=>`<span>${esc(s.name)} · ${f1(s.sc)}</span>`).join('')||'—'}</div></div>
   <div class="sec"><h4>🎯 بحاجة إلى خطة علاجية (أقل من ٦٥٪): ${AR(low.length)}</h4><div class="names">${low.map(s=>`<span>${esc(s.name)} · ${f1(s.sc)}</span>`).join('')||'—'}</div></div></div>
   <div class="sec"><h4>القراءة والتوصيات</h4><ul class="rec">${rec.map(r=>`<li>${r}</li>`).join('')}</ul></div>
@@ -208,7 +211,7 @@ function renderPlan(){const{T,all}=data();const R=+$('thrR').value||65,E=+$('thr
   <div class="sec"><h4>ثانيًا: الخطة الإثرائية</h4><p style="margin:0 0 6px;font-size:14px"><b>الطالبات:</b> ${top.map(s=>esc(s.name)).join('، ')||'—'}</p>
    <div class="chk ed">${ENR.map(a=>`<label><input type="checkbox" ${S.enr.includes(a)?'checked':''} onchange="tog(S.enr,'${a}',this.checked)">${a}</label>`).join('')}</div><div class="pv"><b>الأنشطة:</b> ${S.enr.map(esc).join('، ')||'—'}</div></div>
   <div class="sec"><h4>ثالثًا: متابعة الأثر (قبل العلاج وبعده)</h4><p class="hint ed">اكتبي درجة الطالبة في التقويم بعد العلاج فتظهر حالتها تلقائيًا.</p>
-   <table class="rt"><tr><th>الطالبة</th><th>الفصل</th><th>قبل العلاج</th><th>بعد العلاج</th><th>الحالة</th></tr>${fol||'<tr><td colspan="5">—</td></tr>'}</table></div>${sig()}`}
+   <div class="tw"><table class="rt"><tr><th>الطالبة</th><th>الفصل</th><th>قبل العلاج</th><th>بعد العلاج</th><th>الحالة</th></tr>${fol||'<tr><td colspan="5">—</td></tr>'}</table></div></div>${sig()}`}
 function tog(arr,v,on){const i=arr.indexOf(v);if(on&&i<0)arr.push(v);if(!on&&i>=0)arr.splice(i,1);save();if(document.getElementById('s3').style.display!=='none')renderPlan()}
 function tab(n){[1,2,3].forEach(i=>{$('s'+i).style.display=i===n?'':'none';$('t'+i).classList.toggle('on',i===n)});if(n===2)renderReport();if(n===3)renderPlan();window.scrollTo(0,0)}
 function printPart(w){tab(w==='r'?2:3);setTimeout(()=>window.print(),300)}
