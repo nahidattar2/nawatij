@@ -57,6 +57,8 @@ table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{backgr
 .dn{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap}.dl{display:grid;gap:7px;min-width:210px}.dl div{display:grid;grid-template-columns:14px 1fr auto auto;gap:8px;align-items:center;font-size:14px}.dl i{width:14px;height:14px;border-radius:4px}.dl span{color:var(--mut);font-size:13px}.dl em{font-style:normal;font-weight:800;min-width:46px;text-align:left}
 .skc{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#fcfbff}.skc .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.skc .sh b{color:var(--p)}.skc .sh button{border:0;background:none;color:#c0392b;font:inherit;font-size:12.5px;cursor:pointer}
 .skc textarea{width:100%;margin-bottom:8px}.skc h6{margin:8px 0 5px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;align-items:center}.skc h6 button{border:0;background:#efe9fb;color:var(--p);border-radius:8px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}.stg{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.stg label{border-radius:9px;font-size:12.5px;padding:5px 8px}.skc .cg{font-size:12px;color:var(--p);font-weight:800;margin:6px 0 3px}
+.ft input{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:7px;font:inherit}.ft td{vertical-align:middle}.ft tr.off td{color:var(--mut)}.ck input{width:20px;height:20px;accent-color:#4b2588}
+@media print{.ft tr.off{display:none}.ft span.pv{display:inline}}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.tw table{min-width:520px}
 html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
 .chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:800}
@@ -103,7 +105,7 @@ html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
  <div class="card">
   <div id="classes"></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
-  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٢٢)</span></div>
+  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٢٣)</span></div>
  </div>
  <div class="row noprint"><button class="btn" onclick="tab(2)">عرض التحليل ←</button></div>
 </section>
@@ -241,24 +243,21 @@ function _rP(){const{T,all}=data();const R=+$('thrR').value||65,E=+$('thrE').val
   const low=all.filter(s=>s.p<R).sort((a,b)=>a.sc-b.sc),top=all.filter(s=>s.p>=E).sort((a,b)=>b.sc-a.sc);window.LOWN=low.map(s=>s.name);
   if(!S.skills.length)S.skills.push({sk:'',st:[],ac:[]});
   const q=v=>esc(v).replace(/'/g,"\\'");
-  const skRows=S.skills.map((k,ki)=>{k.ac=k.ac||[];k.st=k.st.filter(n=>low.some(s=>s.name===n));
-   const stG=CLS.map(c=>{const x=low.filter(s=>s.cls===c);return x.length?`<div class="cg">${c}</div><div class="chk stg">${x.map(s=>`<label><input type="checkbox" ${k.st.includes(s.name)?'checked':''} onchange="tog(S.skills[${ki}].st,'${q(s.name)}',this.checked)">${esc(s.name)}</label>`).join('')}</div>`:''}).join('')||'<p style="color:#888;margin:0">لا توجد طالبات في الخطة العلاجية</p>';
-   return`<div class="skc"><div class="sh"><b>المهارة ${AR(ki+1)}</b>${S.skills.length>1?`<button onclick="S.skills.splice(${ki},1);save();renderPlan()">حذف المهارة</button>`:''}</div>
-   <textarea rows="2" placeholder="اكتبي المهارة أو الهدف غير المتحقق" oninput="S.skills[${ki}].sk=this.value;save()">${esc(k.sk)}</textarea>
-   <h6>الإجراءات والاستراتيجيات</h6><div class="chk">${STR.map(a=>`<label><input type="checkbox" ${k.ac.includes(a)?'checked':''} onchange="tog(S.skills[${ki}].ac,'${a}',this.checked)">${a}</label>`).join('')}</div>
-   <h6>الطالبات المستهدفات <button onclick="S.skills[${ki}].st=S.skills[${ki}].st.length===LOWN.length?[]:LOWN.slice();save();renderPlan()">${k.st.length===low.length&&low.length?'إلغاء الكل':'تحديد الكل'}</button></h6>${stG}</div>`}).join('');
-  const skPrint=`<table class="rt"><tr><th>م</th><th>المهارة غير المتقنة</th><th>الإجراءات والاستراتيجيات</th><th>الطالبات المستهدفات</th></tr>${S.skills.map((k,ki)=>`<tr><td>${AR(ki+1)}</td><td class="t">${esc(k.sk)||'—'}</td><td class="t">${(k.ac||[]).map(esc).join('، ')||'—'}</td><td class="t">${CLS.map(c=>{const x=k.st.filter(n=>(low.find(s=>s.name===n)||{}).cls===c);return x.length?`<b>${c}:</b> ${x.map(esc).join('، ')}`:''}).filter(Boolean).join('<br>')||'—'}</td></tr>`).join('')}</table>`;
+  S.pt=S.pt||[...new Set(S.skills.flatMap(k=>k.ac||[]))];
+  const skRows=`<table class="rt ft"><tr><th style="width:34px">م</th><th>المهارة / الهدف غير المتحقق</th><th class="ed" style="width:30px"></th></tr>${S.skills.map((k,ki)=>`<tr><td>${AR(ki+1)}</td><td class="t"><input class="ed" value="${esc(k.sk)}" placeholder="اكتبي المهارة" oninput="S.skills[${ki}].sk=this.value;save()"><span class="pv">${esc(k.sk)||'—'}</span></td><td class="ed">${S.skills.length>1?`<button class="del" onclick="S.skills.splice(${ki},1);save();renderPlan()">×</button>`:''}</td></tr>`).join('')}</table>`;
+  const ptRows=`<table class="rt ft"><tr><th style="width:34px">م</th><th>نوع الخطة / الإجراء العلاجي</th><th style="width:70px">التطبيق</th></tr>${STR.map((a,i)=>{const on=S.pt.includes(a);return`<tr class="${on?'':'off'}"><td>${AR(i+1)}</td><td class="t">${a}</td><td><label class="ed ck"><input type="checkbox" ${on?'checked':''} onchange="tog(S.pt,'${a}',this.checked)"></label><span class="pv">${on?'✓':''}</span></td></tr>`}).join('')}</table>`;
   const FOLR={};const fol=low.map(s=>{const f=S.follow[s.name]||{};const after=num(f.a);const st=after==null?'':after/T*100>=R?'<span class="chip" style="background:#e3f6f2;color:#1f7d6a">تحسّنت ✓</span>':'<span class="chip" style="background:#fff1dc;color:#b26a00">تحتاج متابعة</span>';
    return`<tr><td class="t">${esc(s.name)}</td><td>${f1(s.sc)}</td><td style="width:110px"><input inputmode="decimal" value="${esc(f.a||'')}" placeholder="بعد العلاج" oninput="(S.follow['${esc(s.name).replace(/'/g,"\\'")}']=S.follow['${esc(s.name).replace(/'/g,"\\'")}']||{}).a=this.value;save()" onchange="renderPlan()"></td><td>${st}</td></tr>`}).map((h,i)=>{const k=low[i].cls;FOLR[k]=(FOLR[k]||'')+h;return h}).join('');const folG=k=>low.filter(s=>s.cls===k);
   const done=low.filter(s=>num((S.follow[s.name]||{}).a)!=null),imp=done.filter(s=>num(S.follow[s.name].a)/T*100>=R);
   $('plan').innerHTML=`${hdr('الخطة العلاجية والإثرائية')}
   <div class="kp" style="grid-template-columns:repeat(4,1fr)"><div><b class="r">${AR(low.length)}</b><span>طالبة في الخطة العلاجية (أقل من ${AR(R)}٪)</span></div><div><b class="g">${AR(top.length)}</b><span>طالبة في الخطة الإثرائية (${AR(E)}٪ فأعلى)</span></div><div><b>${esc($('dur').value)}</b><span>مدة التنفيذ</span></div><div><b class="g">${done.length?AR(Math.round(imp.length/done.length*100))+'٪':'—'}</b><span>نسبة التحسّن بعد العلاج</span></div></div>
   <div class="sec"><h4>🎯 طالبات الخطة العلاجية (أقل من ${AR(R)}٪): ${AR(low.length)}</h4>${grp(low,'#c0392b')}</div>
-  <div class="sec"><h4>أولًا: الخطة العلاجية – المهارات والإجراءات</h4><div class="ed">${skRows}</div><div class="pv">${skPrint}</div>
+  <div class="sec"><h4>أولًا: المهارات غير المتقنة</h4>${skRows}
    <div class="row ed" style="margin-top:8px"><button class="btn ghost" onclick="S.skills.push({sk:'',st:[],ac:[]});save();renderPlan()">＋ إضافة مهارة</button></div></div>
-  <div class="sec"><h4>ثانيًا: الخطة الإثرائية</h4><h5 style="margin:4px 0">🌟 طالبات الخطة الإثرائية (${AR(E)}٪ فأعلى): ${AR(top.length)}</h5>${grp(top,'#1f9d6b')}<h5 style="margin:12px 0 4px">الأنشطة الإثرائية</h5>
+  <div class="sec"><h4>ثانيًا: أنواع الخطط والإجراءات العلاجية</h4><p class="hint ed" style="margin:0 0 6px">اختاري ما ستطبقينه بالضغط على المربع.</p>${ptRows}</div>
+  <div class="sec"><h4>ثالثًا: الخطة الإثرائية</h4><h5 style="margin:4px 0">🌟 طالبات الخطة الإثرائية (${AR(E)}٪ فأعلى): ${AR(top.length)}</h5>${grp(top,'#1f9d6b')}<h5 style="margin:12px 0 4px">الأنشطة الإثرائية</h5>
    <div class="chk ed">${ENR.map(a=>`<label><input type="checkbox" ${S.enr.includes(a)?'checked':''} onchange="tog(S.enr,'${a}',this.checked)">${a}</label>`).join('')}</div><div class="pv"><b>الأنشطة:</b> ${S.enr.map(esc).join('، ')||'—'}</div></div>
-  <div class="sec"><h4>ثالثًا: متابعة الأثر (قبل العلاج وبعده)</h4><p class="hint ed">اكتبي درجة الطالبة في التقويم بعد العلاج فتظهر حالتها تلقائيًا.</p>
+  <div class="sec"><h4>رابعًا: متابعة الأثر (قبل العلاج وبعده)</h4><p class="hint ed">اكتبي درجة الطالبة في التقويم بعد العلاج فتظهر حالتها تلقائيًا.</p>
    ${low.length?CLS.map(k=>{const x=folG(k);if(!x.length)return'';return`<div class="clh">${esc(k)} <small>(${AR(x.length)})</small></div><table class="rt nt"><tr><th>الطالبة</th><th>قبل العلاج</th><th>بعد العلاج</th><th>الحالة</th></tr>${FOLR[k]}</table>`}).join(''):'<p style="color:#888">لا يوجد</p>'}</div>${sig()}`}
 function tog(arr,v,on){const i=arr.indexOf(v);if(on&&i<0)arr.push(v);if(!on&&i>=0)arr.splice(i,1);save();if(document.getElementById('s3').style.display!=='none')renderPlan()}
 function tab(n){[1,2,3].forEach(i=>{$('s'+i).style.display=i===n?'':'none';$('t'+i).classList.toggle('on',i===n)});if(n===2)renderReport();if(n===3)renderPlan();window.scrollTo(0,0)}
