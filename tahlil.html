@@ -54,6 +54,9 @@ table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{backgr
 .ctt th,.ctt td{text-align:center}.ctt td.t{text-align:right;font-weight:700;white-space:nowrap}.ctt .tot{background:#f1ecfa}
 .cap{font-size:12px;color:var(--mut);margin:0 0 10px}.sk{margin:10px 0}.skh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:13px;margin-bottom:4px}.skh span{color:var(--mut);font-size:12px}.skh span b{color:#2b1d4a}
 .skb{display:flex;height:30px;border-radius:9px;overflow:hidden;background:#f1ecfa}.skb i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:800;font-size:12.5px;min-width:3px}
+.dn{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap}.dl{display:grid;gap:7px;min-width:210px}.dl div{display:grid;grid-template-columns:14px 1fr auto auto;gap:8px;align-items:center;font-size:14px}.dl i{width:14px;height:14px;border-radius:4px}.dl span{color:var(--mut);font-size:13px}.dl em{font-style:normal;font-weight:800;min-width:46px;text-align:left}
+.skc{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#fcfbff}.skc .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.skc .sh b{color:var(--p)}.skc .sh button{border:0;background:none;color:#c0392b;font:inherit;font-size:12.5px;cursor:pointer}
+.skc textarea{width:100%;margin-bottom:8px}.skc h6{margin:8px 0 5px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;align-items:center}.skc h6 button{border:0;background:#efe9fb;color:var(--p);border-radius:8px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}.stg{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.stg label{border-radius:9px;font-size:12.5px;padding:5px 8px}.skc .cg{font-size:12px;color:var(--p);font-weight:800;margin:6px 0 3px}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.tw table{min-width:520px}
 html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
 .chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:800}
@@ -100,7 +103,7 @@ html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
  <div class="card">
   <div id="classes"></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
-  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٢١)</span></div>
+  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٢٢)</span></div>
  </div>
  <div class="row noprint"><button class="btn" onclick="tab(2)">عرض التحليل ←</button></div>
 </section>
@@ -194,6 +197,8 @@ function hjShow(){}
 function nameTbl(l,c){if(!l.length)return'<p style="color:#888">لا يوجد</p>';const T=+$('tot').value||1;return`<table class="rt nt"><tr><th>م</th><th>اسم الطالبة</th><th>الدرجة</th><th>النسبة</th></tr>${l.map((s,i)=>`<tr><td>${AR(i+1)}</td><td class="t">${esc(s.name)}</td><td>${f1(s.sc)} / ${AR(T)}</td><td style="color:${c};font-weight:800">${f1(s.sc/T*100)}٪</td></tr>`).join('')}</table>`}
 function pf(){const t=$('tch').value,sb=$('sub').value;return`<div class="pf">معلمة المادة${sb?' ('+esc(sb)+')':''}: ${esc(t||'—')}</div>`}
 function grp(l,c){if(!l.length)return'<p style="color:#888">لا يوجد</p>';return CLS.map(k=>{const x=l.filter(s=>s.cls===k);return x.length?`<div class="clh">${esc(k)} <small>(${AR(x.length)})</small></div>${nameTbl(x,c)}`:''}).join('')}
+function donut(A){const r=54,C=2*Math.PI*r;let off=0;const seg=A.g.map((v,i)=>{if(!v)return'';const L=v/A.n*C;const h=`<circle r="${r}" cx="70" cy="70" fill="none" stroke="${LV[i][2]}" stroke-width="26" stroke-dasharray="${L} ${C-L}" stroke-dashoffset="${-off}"/>`;off+=L;return h}).join('');
+ return`<div class="dn"><svg viewBox="0 0 140 140" width="190" height="190"><g transform="rotate(-90 70 70)"><circle r="${r}" cx="70" cy="70" fill="none" stroke="#f1ecfa" stroke-width="26"/>${seg}</g><text x="70" y="66" text-anchor="middle" font-size="22" font-weight="800" fill="#4b2588">${AR(A.n)}</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="#7a6f93">طالبة</text></svg><div class="dl">${LV.map((l,i)=>`<div><i style="background:${l[2]}"></i><b style="color:${l[2]}">${l[0]}</b><span>${AR(A.g[i])} طالبة</span><em>${AR(Math.round(A.g[i]/A.n*1000)/10).replace('.','٫')}٪</em></div>`).join('')}</div></div>`}
 function hdr(title){return`<div class="rh"><img src="logo_white.png" alt=""><small>${esc(title)}</small><em class="crd" style="font-size:13px;opacity:1">مدرسة الموهوبات التقنية الثانوية</em><em class="crd">منسقة التحصيل الدراسي: ناهد عطار</em><h3>${esc($('test').value)} – ${esc($('sub').value||'المادة')}</h3><p>الصف ${esc($('grade').value)} · ${esc(S.classes.map(c=>c.cls).join('، '))}</p><p class="nw">تاريخ الاختبار: ${HJ($('dt').value)}</p></div>`}
 function sig(){return''}
 /* ---------- التقرير ---------- */
@@ -223,7 +228,7 @@ function _rR(){const{T,C,all}=data();const A=stats(all,T);
   if(abs)rec.push(`${AR(abs)} طالبة لم تُرصد لها درجة (غياب)، ويُعاد اختبارهن.`);
   $('report').innerHTML=`${hdr('تقرير تحليل نتائج الاختبار')}
   <div class="kp"><div><b>${AR(A.n)}</b><span>طالبة مختبرة</span></div><div><b>${f1(A.avg)}</b><span>المتوسط من ${AR(T)}</span></div><div><b>${f1(A.pct)}٪</b><span>نسبة التحصيل</span></div><div><b class="g">${AR(A.pass)}٪</b><span>نسبة النجاح</span></div><div><b>${f1(A.max)} / ${f1(A.min)}</b><span>أعلى / أدنى درجة</span></div><div><b>${f1(A.sd)}</b><span>الانحراف المعياري</span></div></div>
-  <div class="two"><div class="sec"><h4>توزيع التقديرات</h4>${lvRows}</div><div class="sec"><h4>توزيع النسب المئوية للدرجات</h4><div class="hist">${hist}</div></div></div>
+  <div class="sec"><h4>توزيع التقديرات</h4>${donut(A)}</div>
   ${CS.length?`<div class="sec"><h4>نتائج الفصول</h4>${ctT}</div>`:''}
   ${charts}
   <div class="sec"><h4>🌟 المتفوقات (٩٠٪ فأعلى): ${AR(top.length)}</h4>${byCls(top,'#1f9d6b')}</div>
@@ -235,18 +240,22 @@ function renderPlan(){_rP();$('plan').insertAdjacentHTML('beforeend',pf())}
 function _rP(){const{T,all}=data();const R=+$('thrR').value||65,E=+$('thrE').value||90;
   const low=all.filter(s=>s.p<R).sort((a,b)=>a.sc-b.sc),top=all.filter(s=>s.p>=E).sort((a,b)=>b.sc-a.sc);window.LOWN=low.map(s=>s.name);
   if(!S.skills.length)S.skills.push({sk:'',st:[],ac:[]});
-  const skRows=S.skills.map((k,ki)=>{k.ac=k.ac||[];return`<tr><td style="width:24%"><textarea class="ed" rows="2" placeholder="المهارة / الهدف غير المتحقق" oninput="S.skills[${ki}].sk=this.value;save();this.nextElementSibling.textContent=this.value">${esc(k.sk)}</textarea><div class="pv">${esc(k.sk)}</div></td>
-   <td><div class="chk ed">${STR.map(a=>`<label><input type="checkbox" ${k.ac.includes(a)?'checked':''} onchange="tog(S.skills[${ki}].ac,'${a}',this.checked)">${a}</label>`).join('')}</div><div class="pv">${k.ac.map(esc).join('، ')||'—'}</div></td>
-   <td style="width:26%"><div class="chk ed">${low.map(s=>`<label><input type="checkbox" ${k.st.includes(s.name)?'checked':''} onchange="tog(S.skills[${ki}].st,'${esc(s.name).replace(/'/g,"\\'")}',this.checked)">${esc(s.name)}</label>`).join('')||'—'}</div><div class="pv">${k.st.map(esc).join('، ')||'—'}</div></td>
-   <td class="ed" style="width:30px"><button class="del" onclick="S.skills.splice(${ki},1);save();renderPlan()">×</button></td></tr>`}).join('');
+  const q=v=>esc(v).replace(/'/g,"\\'");
+  const skRows=S.skills.map((k,ki)=>{k.ac=k.ac||[];k.st=k.st.filter(n=>low.some(s=>s.name===n));
+   const stG=CLS.map(c=>{const x=low.filter(s=>s.cls===c);return x.length?`<div class="cg">${c}</div><div class="chk stg">${x.map(s=>`<label><input type="checkbox" ${k.st.includes(s.name)?'checked':''} onchange="tog(S.skills[${ki}].st,'${q(s.name)}',this.checked)">${esc(s.name)}</label>`).join('')}</div>`:''}).join('')||'<p style="color:#888;margin:0">لا توجد طالبات في الخطة العلاجية</p>';
+   return`<div class="skc"><div class="sh"><b>المهارة ${AR(ki+1)}</b>${S.skills.length>1?`<button onclick="S.skills.splice(${ki},1);save();renderPlan()">حذف المهارة</button>`:''}</div>
+   <textarea rows="2" placeholder="اكتبي المهارة أو الهدف غير المتحقق" oninput="S.skills[${ki}].sk=this.value;save()">${esc(k.sk)}</textarea>
+   <h6>الإجراءات والاستراتيجيات</h6><div class="chk">${STR.map(a=>`<label><input type="checkbox" ${k.ac.includes(a)?'checked':''} onchange="tog(S.skills[${ki}].ac,'${a}',this.checked)">${a}</label>`).join('')}</div>
+   <h6>الطالبات المستهدفات <button onclick="S.skills[${ki}].st=S.skills[${ki}].st.length===LOWN.length?[]:LOWN.slice();save();renderPlan()">${k.st.length===low.length&&low.length?'إلغاء الكل':'تحديد الكل'}</button></h6>${stG}</div>`}).join('');
+  const skPrint=`<table class="rt"><tr><th>م</th><th>المهارة غير المتقنة</th><th>الإجراءات والاستراتيجيات</th><th>الطالبات المستهدفات</th></tr>${S.skills.map((k,ki)=>`<tr><td>${AR(ki+1)}</td><td class="t">${esc(k.sk)||'—'}</td><td class="t">${(k.ac||[]).map(esc).join('، ')||'—'}</td><td class="t">${CLS.map(c=>{const x=k.st.filter(n=>(low.find(s=>s.name===n)||{}).cls===c);return x.length?`<b>${c}:</b> ${x.map(esc).join('، ')}`:''}).filter(Boolean).join('<br>')||'—'}</td></tr>`).join('')}</table>`;
   const FOLR={};const fol=low.map(s=>{const f=S.follow[s.name]||{};const after=num(f.a);const st=after==null?'':after/T*100>=R?'<span class="chip" style="background:#e3f6f2;color:#1f7d6a">تحسّنت ✓</span>':'<span class="chip" style="background:#fff1dc;color:#b26a00">تحتاج متابعة</span>';
    return`<tr><td class="t">${esc(s.name)}</td><td>${f1(s.sc)}</td><td style="width:110px"><input inputmode="decimal" value="${esc(f.a||'')}" placeholder="بعد العلاج" oninput="(S.follow['${esc(s.name).replace(/'/g,"\\'")}']=S.follow['${esc(s.name).replace(/'/g,"\\'")}']||{}).a=this.value;save()" onchange="renderPlan()"></td><td>${st}</td></tr>`}).map((h,i)=>{const k=low[i].cls;FOLR[k]=(FOLR[k]||'')+h;return h}).join('');const folG=k=>low.filter(s=>s.cls===k);
   const done=low.filter(s=>num((S.follow[s.name]||{}).a)!=null),imp=done.filter(s=>num(S.follow[s.name].a)/T*100>=R);
   $('plan').innerHTML=`${hdr('الخطة العلاجية والإثرائية')}
   <div class="kp" style="grid-template-columns:repeat(4,1fr)"><div><b class="r">${AR(low.length)}</b><span>طالبة في الخطة العلاجية (أقل من ${AR(R)}٪)</span></div><div><b class="g">${AR(top.length)}</b><span>طالبة في الخطة الإثرائية (${AR(E)}٪ فأعلى)</span></div><div><b>${esc($('dur').value)}</b><span>مدة التنفيذ</span></div><div><b class="g">${done.length?AR(Math.round(imp.length/done.length*100))+'٪':'—'}</b><span>نسبة التحسّن بعد العلاج</span></div></div>
   <div class="sec"><h4>🎯 طالبات الخطة العلاجية (أقل من ${AR(R)}٪): ${AR(low.length)}</h4>${grp(low,'#c0392b')}</div>
-  <div class="sec"><h4>أولًا: الخطة العلاجية – المهارات والإجراءات</h4><table class="pl-t"><tr><th>المهارة غير المتقنة</th><th>الإجراءات والاستراتيجيات</th><th>الطالبات المستهدفات</th><th class="ed"></th></tr>${skRows}</table>
-   <div class="row ed" style="margin-top:8px"><button class="btn ghost" onclick="S.skills.push({sk:'',st:[],ac:[]});save();renderPlan()">＋ إضافة مهارة</button><button class="btn ghost" onclick="S.skills.forEach(k=>{if(!k.st.length)k.st=LOWN.slice()});save();renderPlan()">تحديد كل الطالبات للمهارات الفارغة</button></div></div>
+  <div class="sec"><h4>أولًا: الخطة العلاجية – المهارات والإجراءات</h4><div class="ed">${skRows}</div><div class="pv">${skPrint}</div>
+   <div class="row ed" style="margin-top:8px"><button class="btn ghost" onclick="S.skills.push({sk:'',st:[],ac:[]});save();renderPlan()">＋ إضافة مهارة</button></div></div>
   <div class="sec"><h4>ثانيًا: الخطة الإثرائية</h4><h5 style="margin:4px 0">🌟 طالبات الخطة الإثرائية (${AR(E)}٪ فأعلى): ${AR(top.length)}</h5>${grp(top,'#1f9d6b')}<h5 style="margin:12px 0 4px">الأنشطة الإثرائية</h5>
    <div class="chk ed">${ENR.map(a=>`<label><input type="checkbox" ${S.enr.includes(a)?'checked':''} onchange="tog(S.enr,'${a}',this.checked)">${a}</label>`).join('')}</div><div class="pv"><b>الأنشطة:</b> ${S.enr.map(esc).join('، ')||'—'}</div></div>
   <div class="sec"><h4>ثالثًا: متابعة الأثر (قبل العلاج وبعده)</h4><p class="hint ed">اكتبي درجة الطالبة في التقويم بعد العلاج فتظهر حالتها تلقائيًا.</p>
