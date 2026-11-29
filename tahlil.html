@@ -150,7 +150,7 @@ function stats(ok,T){const n=ok.length;if(!n)return null;const sc=ok.map(s=>s.sc
   const g=[0,0,0,0,0];sc.forEach(v=>g[lvOf(v/T*100)]++);return{n,avg,pct:avg/T*100,max:Math.max(...sc),min:Math.min(...sc),sd,g,pass:Math.round((n-g[4])/n*100)}}
 const f1=x=>AR((Math.round(x*10)/10).toString().replace('.','٫'));
 function hdr(title){return`<div class="rh"><div><small>${esc(title)}</small><h3>${esc($('test').value)} – ${esc($('sub').value||'المادة')}</h3><p>الصف ${esc($('grade').value)} · ${esc(S.classes.map(c=>c.cls).join('، '))} · ${AR($('dt').value.split('-').reverse().join('/'))}</p></div><img src="logo_t.png" alt=""></div>`}
-function sig(){return`<div class="sig"><div>معلمة المادة<b>${esc($('tch').value||' ')}</b><span>التوقيع</span></div><div>مديرة المدرسة<b>هناء إبراهيم بسيوني</b><span>التوقيع والختم</span></div></div>`}
+function sig(){return''}
 /* ---------- التقرير ---------- */
 function renderReport(){const{T,C,all}=data();const A=stats(all,T);
   if(!A){$('report').innerHTML='<p class="hint">لا توجد درجات مرصودة بعد. ارجعي إلى «رصد الدرجات».</p>';return}
