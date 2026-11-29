@@ -79,14 +79,14 @@ html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
    <label>اسم المعلمة<input id="tch" placeholder="الاسم الثلاثي"></label>
    <label>الاختبار<select id="test"><option>الاختبار التشخيصي</option><option>اختبار الفترة الأولى</option><option>اختبار الفترة الثانية</option><option>الاختبار النهائي</option><option>تقويم قصير</option></select></label>
    <label>الدرجة الكلية<input id="tot" type="number" min="1" value="20"></label>
-   <label>تاريخ الاختبار<input id="dt" type="date"></label>
+   <label>تاريخ الاختبار<input id="dt" type="date" oninput="hjShow()"><small id="hjv" style="color:#4b2588;font-weight:700"></small></label>
    <label>الصف<input id="grade" value="الأول الثانوي"></label>
   </div></div>
  <div class="card"><h2>رصد الدرجات</h2>
   <p class="hint">اختاري الفصل فتظهر أسماء طالباته جاهزة، ثم اكتبي درجة كل طالبة (زر Enter ينقلك للطالبة التالية). الغائبة: اكتبي «غ». إذا كانت أغلب الطالبات بالدرجة الكاملة اضغطي «✓ الدرجة الكاملة للجميع» ثم عدّلي درجات من نقصت درجتها فقط. إن كنتِ تدرّسين أكثر من فصل اضغطي «إضافة فصل».</p>
   <div id="classes"></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
-  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ١١)</span></div>
+  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ١٢)</span></div>
  </div>
  <div class="row noprint"><button class="btn" onclick="tab(2)">عرض التحليل ←</button></div>
 </section>
@@ -123,7 +123,7 @@ const AR=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function num(v){v=String(v??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.');if(v===''||/^غ/.test(v))return null;const x=parseFloat(v);return isNaN(x)?null:x}
 function save(){['sub','tch','test','tot','dt','grade','thrR','thrE','dur'].forEach(k=>S[k]=$(k).value);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
-  ['sub','tch','test','tot','dt','grade','thrR','thrE','dur'].forEach(k=>{if(S[k]!=null)$(k).value=S[k]});if(!$('dt').value)$('dt').value=new Date().toISOString().slice(0,10)}
+  ['sub','tch','test','tot','dt','grade','thrR','thrE','dur'].forEach(k=>{if(S[k]!=null)$(k).value=S[k]});if(!$('dt').value)$('dt').value=new Date().toISOString().slice(0,10);setTimeout(hjShow,0)}
 document.addEventListener('input',e=>{if(['sub','tch','test','tot','dt','grade'].includes(e.target.id))save()});
 
 /* ---------- كشوف الفصول (مشفّرة برمز المدرسة) ---------- */
@@ -166,7 +166,9 @@ const lvOf=p=>LV.findIndex(l=>p>=l[1]);
 function stats(ok,T){const n=ok.length;if(!n)return null;const sc=ok.map(s=>s.sc);const sum=sc.reduce((a,b)=>a+b,0),avg=sum/n;const sd=Math.sqrt(sc.reduce((a,b)=>a+(b-avg)**2,0)/n);
   const g=[0,0,0,0,0];sc.forEach(v=>g[lvOf(v/T*100)]++);return{n,avg,pct:avg/T*100,max:Math.max(...sc),min:Math.min(...sc),sd,g,pass:Math.round((n-g[4])/n*100)}}
 const f1=x=>AR((Math.round(x*10)/10).toString().replace('.','٫'));
-function hdr(title){return`<div class="rh"><img src="logo_white.png" alt=""><small>${esc(title)}</small><h3>${esc($('test').value)} – ${esc($('sub').value||'المادة')}</h3><p>الصف ${esc($('grade').value)} · ${esc(S.classes.map(c=>c.cls).join('، '))} · ${AR($('dt').value.split('-').reverse().join('/'))}</p></div>`}
+function HJ(d){if(!d)return'';try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00'))}catch(e){return AR(d)}}
+function hjShow(){const h=$('hjv');if(h)h.textContent=HJ($('dt').value)}
+function hdr(title){return`<div class="rh"><img src="logo_white.png" alt=""><small>${esc(title)}</small><h3>${esc($('test').value)} – ${esc($('sub').value||'المادة')}</h3><p>الصف ${esc($('grade').value)} · ${esc(S.classes.map(c=>c.cls).join('، '))} · ${HJ($('dt').value)}</p></div>`}
 function sig(){return''}
 /* ---------- التقرير ---------- */
 function renderReport(){const{T,C,all}=data();const A=stats(all,T);
