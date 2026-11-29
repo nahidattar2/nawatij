@@ -681,9 +681,7 @@ function bloomView(ch){const D=BLOOM[ch],L=Object.keys(BLV),T=D.total;const cnt=
   <div class="bl-cmp"><div class="c1"><b>${avg(low)}٪</b><span>الإتقان في أسئلة المستويات الدنيا</span></div><div class="c2"><b>${avg(['تحليل','تقويم','تركيب'])}٪</b><span>الإتقان في أسئلة المستويات العليا</span></div></div></div>
   <div class="stp"><div class="st-h"><h3>ملخص المستويات</h3></div><table class="bl-t"><tr><th>المستوى</th><th>الأسئلة</th><th>العدد</th><th>النسبة</th><th>متوسط الإتقان</th></tr>
   ${L.filter(l=>cnt[l]).map(l=>`<tr><td>${chip(l)}</td><td>${D.rows.filter(r=>r[3]===l).map(r=>r[0]).join('، ')}</td><td>${cnt[l]}</td><td>${Math.round(cnt[l]/T*100)}٪</td><td><b style="color:${col(sum[l]/cnt[l])}">${Math.round(sum[l]/cnt[l])}٪</b></td></tr>`).join('')}</table></div>
-  <div class="stp"><div class="st-h"><h3>تصنيف كل سؤال</h3></div><p class="st-note">${D.perq?'الإتقان = نسبة الطالبات اللاتي أجبن السؤال إجابة صحيحة':'الإتقان = متوسط إتقان الطالبات لمهارة السؤال (من تقارير الطالبات)'}</p>
-  <table class="bl-t bl-q"><tr><th>س</th><th>مضمون السؤال</th><th>الدرس</th><th>مستوى بلوم</th><th>المؤشر</th><th>الإتقان</th></tr>
-  ${D.rows.map(r=>`<tr><td><b>${r[0]}</b></td><td class="tx">${esc(r[1])}</td><td>${r[2]}</td><td>${chip(r[3])}</td><td class="sm">${esc(r[4])}</td><td><b style="color:${col(r[5])}">${r[5]}٪</b></td></tr>`).join('')}</table></div></div>`;}
+  </div>`;}
 function planView(ch){const D=PLANV[ch];const R=D.rows;const ex=R.reduce((a,r)=>a+r[2],0),ps=R.reduce((a,r)=>a+r[3],0);
   app.innerHTML=`<div class="panel"><div class="topbar"><button class="back" onclick="go('${mathBack()}')">→ رياضيات</button></div>
   <h2>اجتياز الخطة العلاجية – اختبار ${CHN[ch]}</h2><p class="desc">نتائج الخطة العلاجية الإلكترونية لكل مهارة · محدّثة حتى ${PLAN_DATE}</p>
