@@ -75,18 +75,18 @@ html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
 <section id="s1">
  <div class="card"><h2>بيانات الاختبار</h2>
   <div class="grid">
-   <label>المادة<input id="sub" placeholder="مثال: الكيمياء"></label>
-   <label>اسم المعلمة<input id="tch" placeholder="الاسم الثلاثي"></label>
+   <label>المادة<select id="sub" onchange="fillTch()"></select></label>
+   <label>اسم المعلمة<select id="tch"></select></label>
    <label>الاختبار<select id="test"><option>الاختبار التشخيصي</option><option>اختبار الفترة الأولى</option><option>اختبار الفترة الثانية</option><option>الاختبار النهائي</option><option>تقويم قصير</option></select></label>
    <label>الدرجة الكلية<input id="tot" type="number" min="1" value="20"></label>
    <label>تاريخ الاختبار<input id="dt" type="date" oninput="hjShow()"><small id="hjv" style="color:#4b2588;font-weight:700"></small></label>
-   <label>الصف<input id="grade" value="الأول الثانوي"></label>
+   <label>الصف<select id="grade"><option>الأول الثانوي</option><option disabled>الثاني الثانوي (لا يوجد بالمدرسة)</option><option disabled>الثالث الثانوي (لا يوجد بالمدرسة)</option></select></label>
   </div></div>
  <div class="card"><h2>رصد الدرجات</h2>
   <p class="hint">اختاري الفصل فتظهر أسماء طالباته جاهزة، ثم اكتبي درجة كل طالبة (زر Enter ينقلك للطالبة التالية). الغائبة: اكتبي «غ». إذا كانت أغلب الطالبات بالدرجة الكاملة اضغطي «✓ الدرجة الكاملة للجميع» ثم عدّلي درجات من نقصت درجتها فقط. إن كنتِ تدرّسين أكثر من فصل اضغطي «إضافة فصل».</p>
   <div id="classes"></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
-  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ١٢)</span></div>
+  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ١٣)</span></div>
  </div>
  <div class="row noprint"><button class="btn" onclick="tab(2)">عرض التحليل ←</button></div>
 </section>
@@ -121,9 +121,13 @@ let S={classes:[{cls:'أولى ١',rows:[]}],skills:[{sk:'',st:[]}],enr:[],follo
 const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const AR=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 function num(v){v=String(v??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.');if(v===''||/^غ/.test(v))return null;const x=parseFloat(v);return isNaN(x)?null:x}
+const SUBJ={'الرياضيات':['ناهد عطار'],'الكيمياء':['أفنان الشريف'],'الأحياء':['أريج العبادي'],'اللغة الإنجليزية':['أشواق عبد الحليم'],'القرآن الكريم وتفسيره':['وفاء هزازي'],'الكفايات اللغوية':['مسفرة المدعاني'],'التفكير الناقد':['سحر الحارثي','سهام الزهراني'],'البايثون':['غرام','أروى رضوي'],'الأمن السيبراني':['غرام']};
+function fillSub(){$('sub').innerHTML='<option value="">— اختاري المادة —</option>'+Object.keys(SUBJ).map(k=>`<option>${k}</option>`).join('')}
+function fillTch(keep){const l=SUBJ[$('sub').value]||[];$('tch').innerHTML=(l.length>1||!l.length?'<option value="">— اختاري اسمك —</option>':'')+l.map(t=>`<option>${t}</option>`).join('');if(keep&&l.includes(keep))$('tch').value=keep;save()}
 function save(){['sub','tch','test','tot','dt','grade','thrR','thrE','dur'].forEach(k=>S[k]=$(k).value);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
-  ['sub','tch','test','tot','dt','grade','thrR','thrE','dur'].forEach(k=>{if(S[k]!=null)$(k).value=S[k]});if(!$('dt').value)$('dt').value=new Date().toISOString().slice(0,10);setTimeout(hjShow,0)}
+  fillSub();if(S.sub&&!SUBJ[S.sub])S.sub='';if(S.grade&&S.grade!=='الأول الثانوي')S.grade='الأول الثانوي';
+  ['sub','test','tot','dt','grade','thrR','thrE','dur'].forEach(k=>{if(S[k]!=null)$(k).value=S[k]});fillTch(S.tch);if(!$('dt').value)$('dt').value=new Date().toISOString().slice(0,10);setTimeout(hjShow,0)}
 document.addEventListener('input',e=>{if(['sub','tch','test','tot','dt','grade'].includes(e.target.id))save()});
 
 /* ---------- كشوف الفصول (مشفّرة برمز المدرسة) ---------- */
