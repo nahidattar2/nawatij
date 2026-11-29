@@ -105,7 +105,7 @@ html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
  <div class="card">
   <div id="classes"></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
-  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٢٣)</span></div>
+  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٢٤)</span></div>
  </div>
  <div class="row noprint"><button class="btn" onclick="tab(2)">عرض التحليل ←</button></div>
 </section>
@@ -245,6 +245,7 @@ function _rP(){const{T,all}=data();const R=+$('thrR').value||65,E=+$('thrE').val
   const q=v=>esc(v).replace(/'/g,"\\'");
   S.pt=S.pt||[...new Set(S.skills.flatMap(k=>k.ac||[]))];
   const skRows=`<table class="rt ft"><tr><th style="width:34px">م</th><th>المهارة / الهدف غير المتحقق</th><th class="ed" style="width:30px"></th></tr>${S.skills.map((k,ki)=>`<tr><td>${AR(ki+1)}</td><td class="t"><input class="ed" value="${esc(k.sk)}" placeholder="اكتبي المهارة" oninput="S.skills[${ki}].sk=this.value;save()"><span class="pv">${esc(k.sk)||'—'}</span></td><td class="ed">${S.skills.length>1?`<button class="del" onclick="S.skills.splice(${ki},1);save();renderPlan()">×</button>`:''}</td></tr>`).join('')}</table>`;
+  const enRows=`<table class="rt ft"><tr><th style="width:34px">م</th><th>نوع الخطة / الإجراء الإثرائي</th><th style="width:70px">التطبيق</th></tr>${ENR.map((a,i)=>{const on=S.enr.includes(a);return`<tr class="${on?'':'off'}"><td>${AR(i+1)}</td><td class="t">${a}</td><td><label class="ed ck"><input type="checkbox" ${on?'checked':''} onchange="tog(S.enr,'${a}',this.checked)"></label><span class="pv">${on?'✓':''}</span></td></tr>`}).join('')}</table>`;
   const ptRows=`<table class="rt ft"><tr><th style="width:34px">م</th><th>نوع الخطة / الإجراء العلاجي</th><th style="width:70px">التطبيق</th></tr>${STR.map((a,i)=>{const on=S.pt.includes(a);return`<tr class="${on?'':'off'}"><td>${AR(i+1)}</td><td class="t">${a}</td><td><label class="ed ck"><input type="checkbox" ${on?'checked':''} onchange="tog(S.pt,'${a}',this.checked)"></label><span class="pv">${on?'✓':''}</span></td></tr>`}).join('')}</table>`;
   const FOLR={};const fol=low.map(s=>{const f=S.follow[s.name]||{};const after=num(f.a);const st=after==null?'':after/T*100>=R?'<span class="chip" style="background:#e3f6f2;color:#1f7d6a">تحسّنت ✓</span>':'<span class="chip" style="background:#fff1dc;color:#b26a00">تحتاج متابعة</span>';
    return`<tr><td class="t">${esc(s.name)}</td><td>${f1(s.sc)}</td><td style="width:110px"><input inputmode="decimal" value="${esc(f.a||'')}" placeholder="بعد العلاج" oninput="(S.follow['${esc(s.name).replace(/'/g,"\\'")}']=S.follow['${esc(s.name).replace(/'/g,"\\'")}']||{}).a=this.value;save()" onchange="renderPlan()"></td><td>${st}</td></tr>`}).map((h,i)=>{const k=low[i].cls;FOLR[k]=(FOLR[k]||'')+h;return h}).join('');const folG=k=>low.filter(s=>s.cls===k);
@@ -255,9 +256,9 @@ function _rP(){const{T,all}=data();const R=+$('thrR').value||65,E=+$('thrE').val
   <div class="sec"><h4>أولًا: المهارات غير المتقنة</h4>${skRows}
    <div class="row ed" style="margin-top:8px"><button class="btn ghost" onclick="S.skills.push({sk:'',st:[],ac:[]});save();renderPlan()">＋ إضافة مهارة</button></div></div>
   <div class="sec"><h4>ثانيًا: أنواع الخطط والإجراءات العلاجية</h4><p class="hint ed" style="margin:0 0 6px">اختاري ما ستطبقينه بالضغط على المربع.</p>${ptRows}</div>
-  <div class="sec"><h4>ثالثًا: الخطة الإثرائية</h4><h5 style="margin:4px 0">🌟 طالبات الخطة الإثرائية (${AR(E)}٪ فأعلى): ${AR(top.length)}</h5>${grp(top,'#1f9d6b')}<h5 style="margin:12px 0 4px">الأنشطة الإثرائية</h5>
-   <div class="chk ed">${ENR.map(a=>`<label><input type="checkbox" ${S.enr.includes(a)?'checked':''} onchange="tog(S.enr,'${a}',this.checked)">${a}</label>`).join('')}</div><div class="pv"><b>الأنشطة:</b> ${S.enr.map(esc).join('، ')||'—'}</div></div>
-  <div class="sec"><h4>رابعًا: متابعة الأثر (قبل العلاج وبعده)</h4><p class="hint ed">اكتبي درجة الطالبة في التقويم بعد العلاج فتظهر حالتها تلقائيًا.</p>
+  <div class="sec"><h4>ثالثًا: الخطة الإثرائية</h4><h5 style="margin:4px 0">🌟 طالبات الخطة الإثرائية (${AR(E)}٪ فأعلى): ${AR(top.length)}</h5>${grp(top,'#1f9d6b')}</div>
+  <div class="sec"><h4>رابعًا: أنواع الخطط والإجراءات الإثرائية</h4><p class="hint ed" style="margin:0 0 6px">اختاري ما ستطبقينه بالضغط على المربع.</p>${enRows}</div>
+  <div class="sec"><h4>خامسًا: متابعة الأثر (قبل العلاج وبعده)</h4><p class="hint ed">اكتبي درجة الطالبة في التقويم بعد العلاج فتظهر حالتها تلقائيًا.</p>
    ${low.length?CLS.map(k=>{const x=folG(k);if(!x.length)return'';return`<div class="clh">${esc(k)} <small>(${AR(x.length)})</small></div><table class="rt nt"><tr><th>الطالبة</th><th>قبل العلاج</th><th>بعد العلاج</th><th>الحالة</th></tr>${FOLR[k]}</table>`}).join(''):'<p style="color:#888">لا يوجد</p>'}</div>${sig()}`}
 function tog(arr,v,on){const i=arr.indexOf(v);if(on&&i<0)arr.push(v);if(!on&&i>=0)arr.splice(i,1);save();if(document.getElementById('s3').style.display!=='none')renderPlan()}
 function tab(n){[1,2,3].forEach(i=>{$('s'+i).style.display=i===n?'':'none';$('t'+i).classList.toggle('on',i===n)});if(n===2)renderReport();if(n===3)renderPlan();window.scrollTo(0,0)}
