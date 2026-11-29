@@ -41,6 +41,7 @@ table.ent input.sc{text-align:center;font-weight:800}table.ent input.bad{border-
 .lv{display:grid;grid-template-columns:90px 1fr 70px;gap:8px;align-items:center;margin:5px 0;font-size:14px}.lv .bar{height:16px;background:#f0edf7;border-radius:8px;overflow:hidden}.lv .bar i{display:block;height:100%;border-radius:8px}
 .lv b{font-weight:800}
 table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{background:#efe9fb;color:var(--p);padding:6px;font-weight:700}table.rt td{padding:5px 6px;border-bottom:1px solid #f0ecf8;text-align:center}table.rt td.t{text-align:right}
+.crd{display:block;font-style:normal;font-size:11.5px;opacity:.85;margin:2px 0 4px}.top .crd{margin-top:4px}.nt td.t{text-align:right}.nt td{white-space:nowrap}.nt td.t{white-space:normal}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.tw table{min-width:520px}
 html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
 .chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:800}
@@ -67,7 +68,7 @@ html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
 </style>
 </head>
 <body>
-<div class="top"><div class="in"><img src="logo_white.png" alt=""><h1>تحليل نتائج الاختبار والخطة العلاجية</h1><p>مدرسة الموهوبات التقنية الثانوية · مكة المكرمة · ١٤٤٨هـ</p></div></div>
+<div class="top"><div class="in"><img src="logo_white.png" alt=""><h1>تحليل نتائج الاختبار والخطة العلاجية</h1><p>مدرسة الموهوبات التقنية الثانوية · مكة المكرمة · ١٤٤٨هـ</p><small class="crd">منسقة التحصيل الدراسي: ناهد عطار</small></div></div>
 <div class="steps noprint"><button id="t1" class="on" onclick="tab(1)"><b>١</b>رصد الدرجات</button><button id="t2" onclick="tab(2)"><b>٢</b>تقرير التحليل</button><button id="t3" onclick="tab(3)"><b>٣</b>الخطة العلاجية والإثرائية</button></div>
 <div class="wrap">
 
@@ -86,7 +87,7 @@ html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
   <p class="hint">اختاري الفصل فتظهر أسماء طالباته جاهزة، ثم اكتبي درجة كل طالبة (زر Enter ينقلك للطالبة التالية). الغائبة: اكتبي «غ». إذا كانت أغلب الطالبات بالدرجة الكاملة اضغطي «✓ الدرجة الكاملة للجميع» ثم عدّلي درجات من نقصت درجتها فقط. إن كنتِ تدرّسين أكثر من فصل اضغطي «إضافة فصل».</p>
   <div id="classes"></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
-  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ١٣)</span></div>
+  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ١٤)</span></div>
  </div>
  <div class="row noprint"><button class="btn" onclick="tab(2)">عرض التحليل ←</button></div>
 </section>
@@ -172,7 +173,8 @@ function stats(ok,T){const n=ok.length;if(!n)return null;const sc=ok.map(s=>s.sc
 const f1=x=>AR((Math.round(x*10)/10).toString().replace('.','٫'));
 function HJ(d){if(!d)return'';try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00'))}catch(e){return AR(d)}}
 function hjShow(){const h=$('hjv');if(h)h.textContent=HJ($('dt').value)}
-function hdr(title){return`<div class="rh"><img src="logo_white.png" alt=""><small>${esc(title)}</small><h3>${esc($('test').value)} – ${esc($('sub').value||'المادة')}</h3><p>الصف ${esc($('grade').value)} · ${esc(S.classes.map(c=>c.cls).join('، '))} · ${HJ($('dt').value)}</p></div>`}
+function nameTbl(l,c){if(!l.length)return'<p style="color:#888">لا يوجد</p>';const T=+$('tot').value||1;return`<table class="rt nt"><tr><th>م</th><th>اسم الطالبة</th><th>الفصل</th><th>الدرجة</th><th>النسبة</th></tr>${l.map((s,i)=>`<tr><td>${AR(i+1)}</td><td class="t">${esc(s.name)}</td><td>${esc(s.cls)}</td><td>${f1(s.sc)} / ${AR(T)}</td><td style="color:${c};font-weight:800">${f1(s.sc/T*100)}٪</td></tr>`).join('')}</table>`}
+function hdr(title){return`<div class="rh"><img src="logo_white.png" alt=""><small>${esc(title)}</small><em class="crd" style="font-size:13px;opacity:1">مدرسة الموهوبات التقنية الثانوية</em><em class="crd">منسقة التحصيل الدراسي: ناهد عطار</em><h3>${esc($('test').value)} – ${esc($('sub').value||'المادة')}</h3><p>الصف ${esc($('grade').value)} · ${esc(S.classes.map(c=>c.cls).join('، '))} · ${HJ($('dt').value)}</p></div>`}
 function sig(){return''}
 /* ---------- التقرير ---------- */
 function renderReport(){const{T,C,all}=data();const A=stats(all,T);
@@ -195,8 +197,8 @@ function renderReport(){const{T,C,all}=data();const A=stats(all,T);
   <div class="kp"><div><b>${AR(A.n)}</b><span>طالبة مختبرة</span></div><div><b>${f1(A.avg)}</b><span>المتوسط من ${AR(T)}</span></div><div><b>${f1(A.pct)}٪</b><span>نسبة التحصيل</span></div><div><b class="g">${AR(A.pass)}٪</b><span>نسبة النجاح</span></div><div><b>${f1(A.max)} / ${f1(A.min)}</b><span>أعلى / أدنى درجة</span></div><div><b>${f1(A.sd)}</b><span>الانحراف المعياري</span></div></div>
   <div class="two"><div class="sec"><h4>توزيع التقديرات</h4>${lvRows}</div><div class="sec"><h4>توزيع النسب المئوية للدرجات</h4><div class="hist">${hist}</div></div></div>
   ${C.length?`<div class="sec"><h4>نتائج الفصول</h4><div class="tw"><table class="rt"><tr><th>الفصل</th><th>العدد</th><th>المختبرات</th><th>المتوسط</th><th>التحصيل</th><th>أعلى</th><th>أدنى</th>${LV.map(l=>`<th style="color:${l[2]}">${l[0]}</th>`).join('')}<th>النجاح</th></tr>${ct}</table></div></div>`:''}
-  <div class="two"><div class="sec"><h4>🌟 المتفوقات (٩٠٪ فأعلى): ${AR(top.length)}</h4><div class="names">${top.map(s=>`<span>${esc(s.name)} · ${f1(s.sc)}</span>`).join('')||'—'}</div></div>
-  <div class="sec"><h4>🎯 بحاجة إلى خطة علاجية (أقل من ٦٥٪): ${AR(low.length)}</h4><div class="names">${low.map(s=>`<span>${esc(s.name)} · ${f1(s.sc)}</span>`).join('')||'—'}</div></div></div>
+  <div class="sec"><h4>🌟 المتفوقات (٩٠٪ فأعلى): ${AR(top.length)}</h4>${nameTbl(top,'#1f9d6b')}</div>
+  <div class="sec"><h4>🎯 بحاجة إلى خطة علاجية (أقل من ٦٥٪): ${AR(low.length)}</h4>${nameTbl(low,'#c0392b')}</div>
   <div class="sec"><h4>القراءة والتوصيات</h4><ul class="rec">${rec.map(r=>`<li>${r}</li>`).join('')}</ul></div>
   <p class="hint" style="margin-top:8px">سلّم التقديرات: ممتاز ٩٠٪ فأعلى · جيد جدًا ٨٠–٨٩ · جيد ٦٥–٧٩ · مقبول ٥٠–٦٤ · ضعيف أقل من ٥٠٪.</p>${sig()}`}
 /* ---------- الخطة ---------- */
