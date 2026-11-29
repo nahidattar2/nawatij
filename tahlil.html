@@ -80,10 +80,10 @@ table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{backgr
    <label>الصف<input id="grade" value="الأول الثانوي"></label>
   </div></div>
  <div class="card"><h2>رصد الدرجات</h2>
-  <p class="hint">اختاري الفصل فتظهر أسماء طالباته جاهزة، ثم اكتبي درجة كل طالبة (زر Enter ينقلك للطالبة التالية). الغائبة: اكتبي «غ». إن كنتِ تدرّسين أكثر من فصل اضغطي «إضافة فصل».</p>
+  <p class="hint">اختاري الفصل فتظهر أسماء طالباته جاهزة، ثم اكتبي درجة كل طالبة (زر Enter ينقلك للطالبة التالية). الغائبة: اكتبي «غ». إذا كانت أغلب الطالبات بالدرجة الكاملة اضغطي «✓ الدرجة الكاملة للجميع» ثم عدّلي درجات من نقصت درجتها فقط. إن كنتِ تدرّسين أكثر من فصل اضغطي «إضافة فصل».</p>
   <div id="classes"></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
-  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة.</div>
+  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٩)</span></div>
  </div>
  <div class="row noprint"><button class="btn" onclick="tab(2)">عرض التحليل ←</button></div>
 </section>
@@ -142,7 +142,7 @@ function renderClasses(){$('classes').innerHTML=S.classes.map((c,ci)=>{
   
   <table class="ent"><tr><th></th><th>اسم الطالبة</th><th>الدرجة</th><th></th></tr>
   ${c.rows.map((r,ri)=>`<tr><td class="n">${AR(ri+1)}</td><td><input value="${esc(r[0])}" oninput="S.classes[${ci}].rows[${ri}][0]=this.value;save()"></td><td class="s"><input class="sc" inputmode="decimal" value="${esc(r[1])}" oninput="setSc(${ci},${ri},this)" onkeydown="nextSc(event,this)"></td><td class="x"><button class="del" onclick="S.classes[${ci}].rows.splice(${ri},1);save();renderClasses()">×</button></td></tr>`).join('')}</table>
-  <div class="row" style="margin-top:6px"><button class="btn ghost" onclick="S.classes[${ci}].rows.push(['','']);save();renderClasses()">＋ طالبة</button></div></div>`}).join('');
+  <div class="row" style="margin-top:6px"><button class="btn green" onclick="fullMark(${ci})">✓ الدرجة الكاملة للجميع</button><button class="btn ghost" onclick="S.classes[${ci}].rows.push(['','']);save();renderClasses()">＋ طالبة</button></div></div>`}).join('');
   S.classes.forEach((c,ci)=>updCnt(ci));document.querySelectorAll('input.sc').forEach(validate)}
 function updCnt(ci){const c=S.classes[ci];const t=c.rows.filter(r=>num(r[1])!=null).length,a=c.rows.filter(r=>r[0].trim()&&num(r[1])==null).length;const el=$('cnt'+ci);if(el)el.textContent=`مرصود: ${AR(t)}${a?` · لم تُرصد بعد أو غائبة: ${AR(a)}`:''}`}
 function validate(inp){const v=num(inp.value),T=+$('tot').value||0;inp.classList.toggle('bad',v!=null&&(v<0||v>T))}
@@ -151,6 +151,9 @@ function nextSc(e,inp){if(e.key==='Enter'){e.preventDefault();const all=[...docu
 function pasteIn(ci){const t=$('ps'+ci).value.trim();if(!t)return;const rows=t.split(/\r?\n/).map(l=>{const p=l.split(/\t|,|؛|;/).map(x=>x.trim()).filter((x,i,a)=>x!==''||i<a.length);
   let name=p[0]||'',sc=p.length>1?p[p.length-1]:'';if(num(name)!=null&&p.length>1){[name,sc]=[p[1],p[0]]}if(p.length===1&&num(p[0])!=null){name='';sc=p[0]}return[name,sc]}).filter(r=>r[0]||r[1]);
   const c=S.classes[ci];c.rows=c.rows.filter(r=>r[0].trim()||String(r[1]).trim()).concat(rows);$('ps'+ci).value='';save();renderClasses()}
+function fullMark(ci){const T=$('tot').value||'20';const c=S.classes[ci];const filled=c.rows.filter(r=>String(r[1]).trim()).length;
+  if(filled&&!confirm('سيتم وضع الدرجة الكاملة ('+T+') للطالبات اللاتي لم تُرصد درجاتهن فقط، وتبقى الدرجات المرصودة كما هي. متابعة؟'))return;
+  c.rows.forEach(r=>{if(r[0].trim()&&!String(r[1]).trim())r[1]=T});save();renderClasses()}
 function addClass(){const used=S.classes.map(c=>c.cls);const n=CLS.find(x=>!used.includes(x));if(!n){alert('أُضيفت الفصول الثلاثة');return}S.classes.push({cls:n,rows:[]});save();renderClasses();fillNames(S.classes.length-1)}
 /* ---------- الحسابات ---------- */
 function data(){const T=+$('tot').value||20;const C=S.classes.map(c=>{const st=c.rows.filter(r=>r[0].trim()||num(r[1])!=null).map((r,i)=>({name:r[0].trim()||('طالبة '+AR(i+1)),sc:num(r[1])}));
