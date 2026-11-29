@@ -112,7 +112,7 @@ html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
  <div class="card">
   <div id="classes"></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
-  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٢٦)</span></div>
+  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٢٧)</span></div>
  </div>
  <div class="row noprint"><button class="btn" onclick="tab(2)">عرض التحليل ←</button></div>
 </section>
@@ -204,7 +204,7 @@ function fillDt(){const[y,m,d]=($('dt').value||todayH()).split('-').map(Number);
 function setDt(){$('dt').value=$('hy').value+'-'+$('hm').value+'-'+$('hd').value;save()}
 function hjShow(){}
 function nameTbl(l,c){if(!l.length)return'<p style="color:#888">لا يوجد</p>';const T=+$('tot').value||1;return`<table class="rt nt"><tr><th>م</th><th>اسم الطالبة</th><th>الدرجة</th><th>النسبة</th></tr>${l.map((s,i)=>`<tr><td>${AR(i+1)}</td><td class="t">${esc(s.name)}</td><td>${f1(s.sc)} / ${AR(T)}</td><td style="color:${c};font-weight:800">${f1(s.sc/T*100)}٪</td></tr>`).join('')}</table>`}
-function pf(){const t=$('tch').value,sb=$('sub').value;return`<div class="pf">معلمة المادة${sb?' ('+esc(sb)+')':''}: ${esc(t||'—')}</div>`}
+function pf(){const t=$('tch').value,sb=$('sub').value;return`<div class="pf">معلمة ${sb?esc(sb):'المادة'}: ${esc(t||'—')}</div>`}
 function grp(l,c){if(!l.length)return'<p style="color:#888">لا يوجد</p>';return CLS.map(k=>{const x=l.filter(s=>s.cls===k);return x.length?`<div class="clh">${esc(k)} <small>(${AR(x.length)})</small></div>${nameTbl(x,c)}`:''}).join('')}
 function donut(A){const r=54,C=2*Math.PI*r;let off=0;const seg=A.g.map((v,i)=>{if(!v)return'';const L=v/A.n*C;const h=`<circle r="${r}" cx="70" cy="70" fill="none" stroke="${LV[i][2]}" stroke-width="26" stroke-dasharray="${L} ${C-L}" stroke-dashoffset="${-off}"/>`;off+=L;return h}).join('');
  return`<div class="dn"><svg viewBox="0 0 140 140" width="190" height="190"><g transform="rotate(-90 70 70)"><circle r="${r}" cx="70" cy="70" fill="none" stroke="#f1ecfa" stroke-width="26"/>${seg}</g><text x="70" y="66" text-anchor="middle" font-size="22" font-weight="800" fill="#4b2588">${AR(A.n)}</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="#7a6f93">طالبة</text></svg><div class="dl">${LV.map((l,i)=>`<div><i style="background:${l[2]}"></i><b style="color:${l[2]}">${l[0]}</b><span>${AR(A.g[i])} طالبة</span><em>${AR(Math.round(A.g[i]/A.n*1000)/10).replace('.','٫')}٪</em></div>`).join('')}</div></div>`}
