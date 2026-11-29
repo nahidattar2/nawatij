@@ -9,9 +9,9 @@
 :root{--p:#4a22a3;--p2:#6a46c8;--bg:#f6f2fd;--line:#e2d9f6;--ink:#1d1838;--mut:#6f6a88;--g:#1f9d6a;--b:#2f7fc1;--v:#7a5ae0;--o:#e39a1c;--r:#d9534f}
 *{box-sizing:border-box}body{margin:0;font-family:'CairoL',Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:500}
 button,input,select,textarea{font-family:inherit}
-.top{background:linear-gradient(180deg,#3d1b8c,#4b2588 70%,#7a46a2);color:#fff;padding:18px 20px 22px}
-.top .in{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.top h1{margin:0;font-size:26px;font-weight:800}.top p{margin:2px 0 0;color:#e6dcff;font-size:14px}.top img{height:58px;background:#fff;border-radius:12px;padding:5px 10px}
+.top{background:linear-gradient(180deg,#3d1b8c,#4b2588 70%,#7a46a2);color:#fff;padding:18px 20px 30px}
+.top .in{max-width:1100px;margin:auto;text-align:center}
+.top h1{margin:0;font-size:26px;font-weight:800}.top p{margin:2px 0 0;color:#e6dcff;font-size:14px}.top img{height:42px;display:block;margin:0 auto 10px}
 .steps{max-width:1100px;margin:-14px auto 0;display:flex;gap:8px;padding:0 14px;position:relative}
 .steps button{flex:1;border:0;border-radius:14px;padding:12px 8px;background:#fff;color:var(--mut);font-size:15.5px;font-weight:800;box-shadow:0 4px 14px rgba(60,30,130,.1);cursor:pointer}
 .steps button.on{background:var(--p);color:#fff}.steps button b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.08);margin-left:6px;font-size:13px}
@@ -51,7 +51,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{backgr
 .pl-t input,.pl-t select,.pl-t textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:6px;font-size:14px;background:#fff}
 .chk{display:flex;flex-wrap:wrap;gap:6px}.chk label{display:flex;align-items:center;gap:5px;background:#f6f3fc;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;color:var(--ink);font-weight:600;cursor:pointer}.chk label input{margin:0;width:auto}
 .pv{display:none}
-@media(max-width:760px){table.ent td.s{width:70px}table.ent td.x{width:22px}table.ent td.n{width:22px}table.ent input{font-size:14px;padding:7px 6px}.kp{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.steps button{font-size:13px;padding:10px 4px}.top h1{font-size:20px}.top img{height:44px}}
+@media(max-width:760px){table.ent td.s{width:70px}table.ent td.x{width:22px}table.ent td.n{width:22px}table.ent input{font-size:14px;padding:7px 6px}.kp{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.steps button{font-size:13px;padding:10px 4px}.top h1{font-size:20px}.top img{height:40px}}
 @media print{
   @page{size:A4;margin:10mm}
   body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -64,7 +64,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{backgr
 </style>
 </head>
 <body>
-<div class="top"><div class="in"><div><h1>تحليل نتائج الاختبار والخطة العلاجية</h1><p>مدرسة الموهوبات التقنية الثانوية · مكة المكرمة · ١٤٤٨هـ</p></div><img src="logo_t.png" alt=""></div></div>
+<div class="top"><div class="in"><img src="logo_white.png" alt=""><h1>تحليل نتائج الاختبار والخطة العلاجية</h1><p>مدرسة الموهوبات التقنية الثانوية · مكة المكرمة · ١٤٤٨هـ</p></div></div>
 <div class="steps noprint"><button id="t1" class="on" onclick="tab(1)"><b>١</b>رصد الدرجات</button><button id="t2" onclick="tab(2)"><b>٢</b>تقرير التحليل</button><button id="t3" onclick="tab(3)"><b>٣</b>الخطة العلاجية والإثرائية</button></div>
 <div class="wrap">
 
