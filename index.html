@@ -120,6 +120,10 @@ footer{margin-top:30px;border-top:1.5px solid #d8ccf4;padding-top:16px;display:f
 .st-tr{margin-top:14px}.st-trb{display:flex;gap:14px;align-items:flex-end;height:130px;border-bottom:1.5px solid #e4def5;padding:0 6px}.st-trb div{flex:1;max-width:90px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}.st-trb i{display:block;width:60%;background:#cbbcf2;border-radius:6px 6px 0 0}.st-trb .on i{background:#4a22a3}.st-trb b{font-size:13px;color:#4a22a3}.st-trb span{font-size:12px;color:#5d5a72;white-space:nowrap;margin-bottom:-22px}.st-tr{padding-bottom:24px}
 @media(max-width:700px){.st-k.k4{grid-template-columns:repeat(2,1fr)}.st-k.k4 div:first-child{grid-column:auto}}
 .sup-l{display:flex;flex-wrap:wrap;gap:6px}.sup-l span{font-size:13.5px;border-radius:999px;padding:4px 12px;background:#f3f1f8;color:#8a87a0}.sup-l span.ok{background:#e3f6f2;color:#1f7d6a;font-weight:700}
+.sl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-6px 0 18px}
+.sl-btn{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #cdbff0;border-radius:12px;padding:10px 14px;color:#4a22a3;text-decoration:none;transition:.15s}.sl-btn:hover{background:#f3eeff;transform:translateY(-1px)}
+.sl-btn span{font-size:20px}.sl-btn b{font-size:15px;font-weight:800;flex:1}.sl-btn.live{border-color:#9fd9c3}.sl-btn em{font-style:normal;font-size:11px;background:#e3f6f2;color:#1f7d6a;border-radius:999px;padding:1px 8px;font-weight:700}
+@media(max-width:600px){.sl-grid{grid-template-columns:1fr}}
 .big-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.big-row.sm{margin-top:12px;gap:8px}
 .big-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px}
 .big-btn{display:flex;align-items:center;gap:12px;cursor:pointer;border-radius:14px;padding:16px 18px;background:linear-gradient(135deg,#5a2ec0,#4a22a3);color:#fff;box-shadow:0 6px 16px rgba(74,34,163,.22);transition:transform .15s}
@@ -534,9 +538,9 @@ function sectionView(s,tIdx,sub){
     if(sub==='p'){app.innerHTML=back(base,T)+`${driveLink(S.P&&S.P.url)}</div><h2>الخطط العلاجية والإثرائية</h2><p class="desc">${T}</p>${plansBox('إحصاءات تنفيذ الخطط العلاجية',PR)}${list(S.plans)}</div>`;return}
     if(sub&&sub[0]==='a'&&sub.length>1){const x=S.tests[+sub.slice(1)];if(!x){go(base+'-a');return}
       app.innerHTML=back(base+'-a','تحليل الاختبارات')+`${driveLink(x.folder&&x.folder.url)}</div><h2>تحليل اختبار ${x.t==='النهائي'?'النهائي':x.t}</h2><p class="desc">${T}</p>${statsBox(base+'a'+sub.slice(1),{title:'إحصاءات '+(x.t==='النهائي'?'الاختبار النهائي':x.t)+' حسب الفصول',rows:SR,group:'cls',fixed:x.t,tests:TORD})}${list(x.files)}</div>`;return}
-    if(sub==='a'){app.innerHTML=back(base,T)+`${driveLink(S.A&&S.A.url)}</div><h2>تحليل الاختبارات</h2><p class="desc">${T}</p>${statsBox(base+'an',{title:'مقارنة نتائج الاختبارات',rows:SR,group:'cls',tests:TORD,allTests:TORD,trend:1})}<div class="big-grid">${S.tests.map((x,k)=>bigBtn(base+'-a'+k,x.files.length?'✅':'⏳',x.t,x.files.length?x.files.length+' ملف':'قيد الاستكمال',x.files.length>0)).join('')}</div></div>`;return}
+    if(sub==='a'){app.innerHTML=back(base,T)+`${driveLink(S.A&&S.A.url)}</div><h2>تحليل الاختبارات</h2><p class="desc">${T}</p>${statsBox(base+'an',{title:'مقارنة نتائج الاختبارات',rows:SR,group:'cls',tests:TORD,allTests:TORD,trend:1})}${subjLinks(t.name)}<div class="big-grid">${S.tests.map((x,k)=>bigBtn(base+'-a'+k,x.files.length?'✅':'⏳',x.t,x.files.length?x.files.length+' ملف':'قيد الاستكمال',x.files.length>0)).join('')}</div></div>`;return}
     h+=`${driveLink(t.url)}</div><h2>${T}</h2>
-      <p class="desc">اكتمال الشواهد: ${S.pct}% · ${countFiles(t)} ملف</p><div class="bar" style="margin-bottom:18px"><i style="width:${S.pct}%"></i></div>${statsBox(base,{title:'التقرير الإحصائي لمستويات طالبات المادة',rows:SR,group:'cls',tests:TORD,allTests:TORD,trend:1})}${subjBtns(s.key,tIdx,S)}</div>`;
+      <p class="desc">اكتمال الشواهد: ${S.pct}% · ${countFiles(t)} ملف</p><div class="bar" style="margin-bottom:18px"><i style="width:${S.pct}%"></i></div>${statsBox(base,{title:'التقرير الإحصائي لمستويات طالبات المادة',rows:SR,group:'cls',tests:TORD,allTests:TORD,trend:1})}${subjLinks(t.name)}${subjBtns(s.key,tIdx,S)}</div>`;
     app.innerHTML=h;return;
   }
   h+=`${driveLink(node.url)}</div><h2>${esc(s.title)}</h2><p class="desc">${esc(s.desc)}</p>`;
@@ -644,6 +648,15 @@ function supportSummary(s,node){const C=CHECK[s.key];if(!C)return'';
   <div class="st-k k4"><div><b>${countFiles(node)}</b><span>شاهد مرفوع</span></div><div><b>${k} / ${C.length}</b><span>عناصر مكتملة</span></div><div><b class="${pct>=75?'g':pct>=40?'':'r'}">${pct}٪</b><span>نسبة الاكتمال</span></div><div><b style="font-size:17px">${dt}</b><span>آخر تحديث</span></div></div>
   <div class="bar" style="margin:12px 0 8px"><i style="width:${pct}%"></i></div>
   <div class="sup-l">${C.map(([l],i)=>`<span class="${done[i]?'ok':''}">${done[i]?'✓':'○'} ${l}</span>`).join('')}</div></div>`}
+
+/* ---------- أزرار تقارير إضافية بجانب التقرير الإحصائي لكل مادة ---------- */
+const SUBJ_LINKS={'رياضيات':[
+ ['🧠','تحليل بلوم – اختبار التبرير والبرهان','https://drive.google.com/file/d/1MWXXV-MzH956d2xfKUTBmAzCStwD46Cd/view'],
+ ['🧠','تحليل بلوم – اختبار التوازي والتعامد','https://drive.google.com/file/d/1iPtfVxsmlLi5o2XzkalsJlvjxSKwounO/view'],
+ ['✅','اجتياز الخطة العلاجية – التبرير والبرهان','https://nahidattar2.github.io/11/khetat.html?ch=1'],
+ ['✅','اجتياز الخطة العلاجية – التوازي والتعامد','https://nahidattar2.github.io/11/khetat.html?ch=2']]};
+function subjLinks(name){const k=Object.keys(SUBJ_LINKS).find(k=>subjMatch(name,k));if(!k)return'';
+  return`<div class="sl-grid">${SUBJ_LINKS[k].map(([i,t,u])=>`<a class="sl-btn ${/khetat/.test(u)?'live':''}" href="${u}" target="_blank" rel="noopener" data-name="${esc(t)}" onclick="pv(event,this)"><span>${i}</span><b>${esc(t)}</b>${/khetat/.test(u)?'<em>مباشر</em>':''}</a>`).join('')}</div>`}
 function extrasOf(s){let h='';if(s.note)h+=`<div class="note">${esc(s.note)}</div>`;
   if(s.links&&s.links.length)h+='<div class="links">'+s.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)} ↗</a>`).join('')+'</div>';return h}
 function tab(b){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
