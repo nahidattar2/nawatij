@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نموذج تحليل نتائج الاختبار والخطة العلاجية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#4a22a3;--p2:#6a46c8;--bg:#f6f2fd;--line:#e2d9f6;--ink:#1d1838;--mut:#6f6a88;--g:#1f9d6a;--b:#2f7fc1;--v:#7a5ae0;--o:#e39a1c;--r:#d9534f}
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:500}
+button,input,select,textarea{font-family:inherit}
+.top{background:linear-gradient(180deg,#3d1b8c,#4b2588 70%,#7a46a2);color:#fff;padding:18px 20px 22px}
+.top .in{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.top h1{margin:0;font-size:26px;font-weight:800}.top p{margin:2px 0 0;color:#e6dcff;font-size:14px}.top img{height:58px;background:#fff;border-radius:12px;padding:5px 10px}
+.steps{max-width:1100px;margin:-14px auto 0;display:flex;gap:8px;padding:0 14px;position:relative}
+.steps button{flex:1;border:0;border-radius:14px;padding:12px 8px;background:#fff;color:var(--mut);font-size:15.5px;font-weight:800;box-shadow:0 4px 14px rgba(60,30,130,.1);cursor:pointer}
+.steps button.on{background:var(--p);color:#fff}.steps button b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.08);margin-left:6px;font-size:13px}
+.wrap{max-width:1100px;margin:18px auto 40px;padding:0 14px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:19px;color:var(--p);font-weight:800}.hint{color:var(--mut);font-size:13.5px;margin:-4px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label{display:block;font-size:13.5px;color:var(--mut);font-weight:700}label input,label select{display:block;width:100%;margin-top:4px;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;background:#fff;color:var(--ink)}
+.btn{border:0;border-radius:11px;padding:10px 16px;font-size:15px;font-weight:800;cursor:pointer;background:var(--p);color:#fff}.btn.ghost{background:#efe9fb;color:var(--p)}.btn.red{background:#fde7e5;color:#b3261e}.btn.green{background:var(--g)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cls{border:1.5px dashed var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.cls-h{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap}.cls-h select{border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;font-size:15px;font-weight:800;color:var(--p)}
+table.ent{width:100%;border-collapse:collapse}table.ent th{font-size:13px;color:var(--mut);text-align:right;padding:4px}table.ent td{padding:3px}
+table.ent input{width:100%;border:1.5px solid var(--line);border-radius:9px;padding:8px;font-size:15px}table.ent td.n{width:34px;color:var(--mut);text-align:center;font-size:13px}table.ent td.s{width:110px}table.ent td.x{width:34px}
+table.ent input.sc{text-align:center;font-weight:800}table.ent input.bad{border-color:var(--r);background:#fff5f5}
+.del{border:0;background:none;color:#c9c3dc;font-size:18px;cursor:pointer}
+.paste{width:100%;min-height:90px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:14.5px}
+.note{background:#fff8e6;border:1px solid #f3dfa8;color:#7a5600;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+/* ===== التقرير ===== */
+.sheet{background:#fff;border-radius:16px;border:1.5px solid var(--line);padding:22px;margin-bottom:16px}
+.rh{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,#43207f,#4b2588 75%,#7a46a2);color:#fff;border-radius:14px;padding:12px 18px}
+.rh small{color:#e6dcff;font-weight:700}.rh h3{margin:0;font-size:22px;font-weight:800}.rh p{margin:0;font-size:13px;color:#e6dcff}.rh img{height:52px;background:#fff;border-radius:10px;padding:4px 9px}
+.kp{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}.kp div{border:1.5px solid var(--line);border-radius:12px;text-align:center;padding:8px 4px}
+.kp b{display:block;font-size:22px;font-weight:800;color:var(--p)}.kp span{font-size:12.5px;color:var(--mut)}.kp b.g{color:var(--g)}.kp b.r{color:var(--r)}
+.sec{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;break-inside:avoid}.sec h4{margin:0 0 8px;color:var(--p);font-size:16px;font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lv{display:grid;grid-template-columns:90px 1fr 70px;gap:8px;align-items:center;margin:5px 0;font-size:14px}.lv .bar{height:16px;background:#f0edf7;border-radius:8px;overflow:hidden}.lv .bar i{display:block;height:100%;border-radius:8px}
+.lv b{font-weight:800}
+table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{background:#efe9fb;color:var(--p);padding:6px;font-weight:700}table.rt td{padding:5px 6px;border-bottom:1px solid #f0ecf8;text-align:center}table.rt td.t{text-align:right}
+.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;font-weight:800}
+.names{display:flex;flex-wrap:wrap;gap:6px}.names span{background:#f3effc;border-radius:8px;padding:3px 9px;font-size:13px}
+.hist{display:flex;align-items:flex-end;gap:6px;height:120px;border-bottom:1.5px solid var(--line);padding:0 4px}.hist div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11.5px;color:var(--mut)}.hist i{display:block;width:70%;background:var(--p2);border-radius:6px 6px 0 0;min-height:2px}.hist b{color:var(--p);font-size:12.5px}
+.rec{margin:0;padding-right:18px;line-height:1.9;font-size:14px}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px;font-size:13px;color:var(--mut)}.sig div{border-top:1.5px solid var(--line);padding-top:6px}.sig b{display:block;font-size:15px;color:var(--ink);margin-top:2px}.sig span{display:block;margin-top:22px;border-top:1px dashed var(--line);width:60%;font-size:11.5px;padding-top:2px}
+/* ===== الخطة ===== */
+.pl-t{width:100%;border-collapse:collapse;font-size:14px}.pl-t th{background:#efe9fb;color:var(--p);padding:6px;font-weight:700}.pl-t td{border-bottom:1px solid #f0ecf8;padding:5px;vertical-align:top}
+.pl-t input,.pl-t select,.pl-t textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:6px;font-size:14px;background:#fff}
+.chk{display:flex;flex-wrap:wrap;gap:6px}.chk label{display:flex;align-items:center;gap:5px;background:#f6f3fc;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;color:var(--ink);font-weight:600;cursor:pointer}.chk label input{margin:0;width:auto}
+.pv{display:none}
+@media(max-width:760px){.kp{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.steps button{font-size:13px;padding:10px 4px}.top h1{font-size:20px}.top img{height:44px}}
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top,.steps,.noprint,.card{display:none!important}.wrap{margin:0;padding:0;max-width:none}
+  .sheet{border:0;padding:0;margin:0}.page-break{break-before:page}
+  .pl-t input,.pl-t select,.pl-t textarea{border:0;padding:2px;resize:none}
+  .pv{display:block}.ed{display:none!important}
+  ::placeholder{color:transparent}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><div><h1>تحليل نتائج الاختبار والخطة العلاجية</h1><p>مدرسة الموهوبات التقنية الثانوية · مكة المكرمة · ١٤٤٨هـ</p></div><img src="logo_t.png" alt=""></div></div>
+<div class="steps noprint"><button id="t1" class="on" onclick="tab(1)"><b>١</b>رصد الدرجات</button><button id="t2" onclick="tab(2)"><b>٢</b>تقرير التحليل</button><button id="t3" onclick="tab(3)"><b>٣</b>الخطة العلاجية والإثرائية</button></div>
+<div class="wrap">
+
+<!-- ========== ١ الرصد ========== -->
+<section id="s1">
+ <div class="card"><h2>بيانات الاختبار</h2>
+  <div class="grid">
+   <label>المادة<input id="sub" placeholder="مثال: الكيمياء"></label>
+   <label>اسم المعلمة<input id="tch" placeholder="الاسم الثلاثي"></label>
+   <label>الاختبار<select id="test"><option>الاختبار التشخيصي</option><option>اختبار الفترة الأولى</option><option>اختبار الفترة الثانية</option><option>الاختبار النهائي</option><option>تقويم قصير</option></select></label>
+   <label>الدرجة الكلية<input id="tot" type="number" min="1" value="20"></label>
+   <label>تاريخ الاختبار<input id="dt" type="date"></label>
+   <label>الصف<input id="grade" value="الأول الثانوي"></label>
+  </div></div>
+ <div class="card"><h2>رصد الدرجات</h2>
+  <p class="hint">لكل فصل جدول. اكتبي الاسم والدرجة، أو الصقي عمودين من Excel أو نور في المربع (الاسم ثم الدرجة) واضغطي «إدراج». الغائبة: اكتبي «غ» أو اتركي الدرجة فارغة.</p>
+  <div id="classes"></div>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
+  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة.</div>
+ </div>
+ <div class="row noprint"><button class="btn" onclick="tab(2)">عرض التحليل ←</button></div>
+</section>
+
+<!-- ========== ٢ التقرير ========== -->
+<section id="s2" style="display:none">
+ <div class="row noprint" style="margin-bottom:12px"><button class="btn" onclick="printPart('r')">🖨️ حفظ التقرير PDF</button><button class="btn ghost" onclick="tab(3)">الخطة العلاجية ←</button></div>
+ <div id="report" class="sheet"></div>
+</section>
+
+<!-- ========== ٣ الخطة ========== -->
+<section id="s3" style="display:none">
+ <div class="card noprint"><h2>إعداد الخطة</h2>
+  <div class="grid">
+   <label>حد الخطة العلاجية (أقل من ٪)<input id="thrR" type="number" value="65" oninput="save();renderPlan()"></label>
+   <label>حد الخطة الإثرائية (من ٪ فأعلى)<input id="thrE" type="number" value="90" oninput="save();renderPlan()"></label>
+   <label>مدة التنفيذ<input id="dur" value="أسبوعان" oninput="save()"></label>
+  </div>
+  <p class="hint" style="margin-top:10px">تُختار الطالبات تلقائيًا من الدرجات. أضيفي المهارات غير المتقنة، واختاري الإجراءات بالضغط عليها.</p></div>
+ <div class="row noprint" style="margin-bottom:12px"><button class="btn" onclick="printPart('p')">🖨️ حفظ الخطة PDF</button></div>
+ <div id="plan" class="sheet"></div>
+</section>
+</div>
+
+<script>
+const KEY='nawatij_tahlil_v1';
+const LV=[['ممتاز',90,'#1f9d6a'],['جيد جدًا',80,'#2f7fc1'],['جيد',65,'#7a5ae0'],['مقبول',50,'#e39a1c'],['ضعيف',0,'#d9534f']];
+const CLS=['أولى ١','أولى ٢','أولى ٣','ثانية ١','ثانية ٢','ثانية ٣','ثالثة ١','ثالثة ٢','ثالثة ٣'];
+const STR=['تعليم مصغّر لمجموعة صغيرة','تعلّم الأقران','أوراق عمل متدرّجة','خطة علاجية إلكترونية تفاعلية','فيديو شرح قصير','ألعاب تعليمية رقمية','واجب علاجي على المنصة','حصة دعم إضافية','تواصل مع ولي الأمر'];
+const ENR=['مسابقات ومسائل تحدٍّ','مشروع بحثي قصير','قيادة مجموعة (معلمة صغيرة)','منصات إثرائية إلكترونية','مسائل أولمبياد/موهبة','إعداد محتوى رقمي للزميلات'];
+let S={classes:[{cls:'أولى ١',rows:[]}],skills:[{sk:'',st:[]}],enr:[],follow:{}};
+const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AR=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function num(v){v=String(v??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.');if(v===''||/^غ/.test(v))return null;const x=parseFloat(v);return isNaN(x)?null:x}
+function save(){['sub','tch','test','tot','dt','grade','thrR','thrE','dur'].forEach(k=>S[k]=$(k).value);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
+  ['sub','tch','test','tot','dt','grade','thrR','thrE','dur'].forEach(k=>{if(S[k]!=null)$(k).value=S[k]});if(!$('dt').value)$('dt').value=new Date().toISOString().slice(0,10)}
+document.addEventListener('input',e=>{if(['sub','tch','test','tot','dt','grade'].includes(e.target.id))save()});
+/* ---------- الرصد ---------- */
+function renderClasses(){$('classes').innerHTML=S.classes.map((c,ci)=>{
+  if(c.rows.length<5)while(c.rows.length<5)c.rows.push(['','']);
+  return`<div class="cls"><div class="cls-h"><select onchange="S.classes[${ci}].cls=this.value;save()">${CLS.map(x=>`<option ${x===c.cls?'selected':''}>${x}</option>`).join('')}</select>
+  <span class="hint" style="margin:0" id="cnt${ci}"></span><button class="del" title="حذف الفصل" onclick="if(confirm('حذف هذا الفصل؟')){S.classes.splice(${ci},1);save();renderClasses()}">🗑</button></div>
+  <textarea class="paste" id="ps${ci}" placeholder="الصقي هنا من Excel: عمود الاسم ثم عمود الدرجة (كل طالبة في سطر)"></textarea>
+  <div class="row" style="margin:6px 0 10px"><button class="btn ghost" onclick="pasteIn(${ci})">إدراج</button></div>
+  <table class="ent"><tr><th></th><th>اسم الطالبة</th><th>الدرجة</th><th></th></tr>
+  ${c.rows.map((r,ri)=>`<tr><td class="n">${AR(ri+1)}</td><td><input value="${esc(r[0])}" oninput="S.classes[${ci}].rows[${ri}][0]=this.value;save()"></td><td class="s"><input class="sc" inputmode="decimal" value="${esc(r[1])}" oninput="setSc(${ci},${ri},this)" onkeydown="nextSc(event,this)"></td><td class="x"><button class="del" onclick="S.classes[${ci}].rows.splice(${ri},1);save();renderClasses()">×</button></td></tr>`).join('')}</table>
+  <div class="row" style="margin-top:6px"><button class="btn ghost" onclick="for(let i=0;i<5;i++)S.classes[${ci}].rows.push(['','']);save();renderClasses()">＋ ٥ صفوف</button></div></div>`}).join('');
+  S.classes.forEach((c,ci)=>updCnt(ci));document.querySelectorAll('input.sc').forEach(validate)}
+function updCnt(ci){const c=S.classes[ci];const t=c.rows.filter(r=>num(r[1])!=null).length,a=c.rows.filter(r=>r[0].trim()&&num(r[1])==null).length;const el=$('cnt'+ci);if(el)el.textContent=`مرصود: ${AR(t)}${a?` · غائبات/بلا درجة: ${AR(a)}`:''}`}
+function validate(inp){const v=num(inp.value),T=+$('tot').value||0;inp.classList.toggle('bad',v!=null&&(v<0||v>T))}
+function setSc(ci,ri,inp){S.classes[ci].rows[ri][1]=inp.value;validate(inp);updCnt(ci);save()}
+function nextSc(e,inp){if(e.key==='Enter'){e.preventDefault();const all=[...document.querySelectorAll('input.sc')];const i=all.indexOf(inp);if(all[i+1])all[i+1].focus()}}
+function pasteIn(ci){const t=$('ps'+ci).value.trim();if(!t)return;const rows=t.split(/\r?\n/).map(l=>{const p=l.split(/\t|,|؛|;/).map(x=>x.trim()).filter((x,i,a)=>x!==''||i<a.length);
+  let name=p[0]||'',sc=p.length>1?p[p.length-1]:'';if(num(name)!=null&&p.length>1){[name,sc]=[p[1],p[0]]}if(p.length===1&&num(p[0])!=null){name='';sc=p[0]}return[name,sc]}).filter(r=>r[0]||r[1]);
+  const c=S.classes[ci];c.rows=c.rows.filter(r=>r[0].trim()||String(r[1]).trim()).concat(rows);$('ps'+ci).value='';save();renderClasses()}
+function addClass(){const used=S.classes.map(c=>c.cls);S.classes.push({cls:CLS.find(x=>!used.includes(x))||CLS[0],rows:[]});save();renderClasses()}
+/* ---------- الحسابات ---------- */
+function data(){const T=+$('tot').value||20;const C=S.classes.map(c=>{const st=c.rows.filter(r=>r[0].trim()||num(r[1])!=null).map((r,i)=>({name:r[0].trim()||('طالبة '+AR(i+1)),sc:num(r[1])}));
+  const ok=st.filter(s=>s.sc!=null);return{cls:c.cls,st,ok,abs:st.length-ok.length}}).filter(c=>c.st.length);
+  const all=C.flatMap(c=>c.ok.map(s=>Object.assign({cls:c.cls,p:s.sc/T*100},s)));return{T,C,all}}
+const lvOf=p=>LV.findIndex(l=>p>=l[1]);
+function stats(ok,T){const n=ok.length;if(!n)return null;const sc=ok.map(s=>s.sc);const sum=sc.reduce((a,b)=>a+b,0),avg=sum/n;const sd=Math.sqrt(sc.reduce((a,b)=>a+(b-avg)**2,0)/n);
+  const g=[0,0,0,0,0];sc.forEach(v=>g[lvOf(v/T*100)]++);return{n,avg,pct:avg/T*100,max:Math.max(...sc),min:Math.min(...sc),sd,g,pass:Math.round((n-g[4])/n*100)}}
+const f1=x=>AR((Math.round(x*10)/10).toString().replace('.','٫'));
+function hdr(title){return`<div class="rh"><div><small>${esc(title)}</small><h3>${esc($('test').value)} – ${esc($('sub').value||'المادة')}</h3><p>الصف ${esc($('grade').value)} · ${esc(S.classes.map(c=>c.cls).join('، '))} · ${AR($('dt').value.split('-').reverse().join('/'))}</p></div><img src="logo_t.png" alt=""></div>`}
+function sig(){return`<div class="sig"><div>معلمة المادة<b>${esc($('tch').value||' ')}</b><span>التوقيع</span></div><div>مديرة المدرسة<b>هناء إبراهيم بسيوني</b><span>التوقيع والختم</span></div></div>`}
+/* ---------- التقرير ---------- */
+function renderReport(){const{T,C,all}=data();const A=stats(all,T);
+  if(!A){$('report').innerHTML='<p class="hint">لا توجد درجات مرصودة بعد. ارجعي إلى «رصد الدرجات».</p>';return}
+  const abs=C.reduce((a,c)=>a+c.abs,0);
+  const lvRows=LV.map((l,i)=>`<div class="lv"><span><b style="color:${l[2]}">${l[0]}</b></span><div class="bar"><i style="width:${A.g[i]/A.n*100}%;background:${l[2]}"></i></div><span><b>${AR(A.g[i])}</b> (${AR(Math.round(A.g[i]/A.n*100))}٪)</span></div>`).join('');
+  const bins=[0,1,2,3,4,5,6,7,8,9].map(i=>all.filter(s=>Math.min(9,Math.floor(s.p/10))===i).length);const bm=Math.max(...bins,1);
+  const hist=bins.map((b,i)=>`<div><b>${b?AR(b):''}</b><i style="height:${b/bm*85}%"></i>${AR(i*10)}</div>`).join('');
+  const ct=C.map(c=>{const s=stats(c.ok,T);return s?`<tr><td class="t"><b>${esc(c.cls)}</b></td><td>${AR(c.st.length)}</td><td>${AR(s.n)}</td><td>${f1(s.avg)}</td><td><b>${f1(s.pct)}٪</b></td><td>${f1(s.max)}</td><td>${f1(s.min)}</td>${s.g.map(x=>`<td>${AR(x)}</td>`).join('')}<td>${AR(s.pass)}٪</td></tr>`:''}).join('');
+  const top=all.filter(s=>s.p>=90).sort((a,b)=>b.sc-a.sc),low=all.filter(s=>s.p<65).sort((a,b)=>a.sc-b.sc);
+  const cs=C.map(c=>({c:c.cls,s:stats(c.ok,T)})).filter(x=>x.s).sort((a,b)=>b.s.pct-a.s.pct);
+  const rec=[];
+  rec.push(`متوسط التحصيل العام ${f1(A.pct)}٪ ونسبة النجاح ${AR(A.pass)}٪، ونسبة الممتاز والجيد جدًا ${AR(Math.round((A.g[0]+A.g[1])/A.n*100))}٪.`);
+  if(cs.length>1)rec.push(`أعلى الفصول تحصيلًا ${cs[0].c} (${f1(cs[0].s.pct)}٪)، والأكثر حاجة للدعم ${cs[cs.length-1].c} (${f1(cs[cs.length-1].s.pct)}٪).`);
+  rec.push(low.length?`تُوجَّه ${AR(low.length)} طالبة إلى الخطة العلاجية (أقل من ٦٥٪) مع تحديد المهارات غير المتقنة لكل منهن.`:'لا توجد طالبات دون ٦٥٪، ويُكتفى بالمتابعة والتعزيز.');
+  if(top.length)rec.push(`تُوجَّه ${AR(top.length)} طالبة إلى الخطة الإثرائية (٩٠٪ فأعلى) لتنمية مهارات التفكير العليا.`);
+  rec.push(A.sd/T*100>20?'تباين الدرجات مرتفع؛ يُقترح التعليم المتمايز وتقسيم الطالبات إلى مجموعات حسب المستوى.':'تقارب مستويات الطالبات؛ يُقترح التركيز على المهارات المشتركة غير المتقنة.');
+  if(abs)rec.push(`${AR(abs)} طالبة لم تُرصد لها درجة (غياب)، ويُعاد اختبارهن.`);
+  $('report').innerHTML=`${hdr('تقرير تحليل نتائج الاختبار')}
+  <div class="kp"><div><b>${AR(A.n)}</b><span>طالبة مختبرة</span></div><div><b>${f1(A.avg)}</b><span>المتوسط من ${AR(T)}</span></div><div><b>${f1(A.pct)}٪</b><span>نسبة التحصيل</span></div><div><b class="g">${AR(A.pass)}٪</b><span>نسبة النجاح</span></div><div><b>${f1(A.max)} / ${f1(A.min)}</b><span>أعلى / أدنى درجة</span></div><div><b>${f1(A.sd)}</b><span>الانحراف المعياري</span></div></div>
+  <div class="two"><div class="sec"><h4>توزيع التقديرات</h4>${lvRows}</div><div class="sec"><h4>توزيع النسب المئوية للدرجات</h4><div class="hist">${hist}</div></div></div>
+  ${C.length?`<div class="sec"><h4>نتائج الفصول</h4><table class="rt"><tr><th>الفصل</th><th>العدد</th><th>المختبرات</th><th>المتوسط</th><th>التحصيل</th><th>أعلى</th><th>أدنى</th>${LV.map(l=>`<th style="color:${l[2]}">${l[0]}</th>`).join('')}<th>النجاح</th></tr>${ct}</table></div>`:''}
+  <div class="two"><div class="sec"><h4>🌟 المتفوقات (٩٠٪ فأعلى): ${AR(top.length)}</h4><div class="names">${top.map(s=>`<span>${esc(s.name)} · ${f1(s.sc)}</span>`).join('')||'—'}</div></div>
+  <div class="sec"><h4>🎯 بحاجة إلى خطة علاجية (أقل من ٦٥٪): ${AR(low.length)}</h4><div class="names">${low.map(s=>`<span>${esc(s.name)} · ${f1(s.sc)}</span>`).join('')||'—'}</div></div></div>
+  <div class="sec"><h4>القراءة والتوصيات</h4><ul class="rec">${rec.map(r=>`<li>${r}</li>`).join('')}</ul></div>
+  <p class="hint" style="margin-top:8px">سلّم التقديرات: ممتاز ٩٠٪ فأعلى · جيد جدًا ٨٠–٨٩ · جيد ٦٥–٧٩ · مقبول ٥٠–٦٤ · ضعيف أقل من ٥٠٪.</p>${sig()}`}
+/* ---------- الخطة ---------- */
+function renderPlan(){const{T,all}=data();const R=+$('thrR').value||65,E=+$('thrE').value||90;
+  const low=all.filter(s=>s.p<R).sort((a,b)=>a.sc-b.sc),top=all.filter(s=>s.p>=E).sort((a,b)=>b.sc-a.sc);window.LOWN=low.map(s=>s.name);
+  if(!S.skills.length)S.skills.push({sk:'',st:[],ac:[]});
+  const skRows=S.skills.map((k,ki)=>{k.ac=k.ac||[];return`<tr><td style="width:24%"><textarea class="ed" rows="2" placeholder="المهارة / الهدف غير المتحقق" oninput="S.skills[${ki}].sk=this.value;save();this.nextElementSibling.textContent=this.value">${esc(k.sk)}</textarea><div class="pv">${esc(k.sk)}</div></td>
+   <td><div class="chk ed">${STR.map(a=>`<label><input type="checkbox" ${k.ac.includes(a)?'checked':''} onchange="tog(S.skills[${ki}].ac,'${a}',this.checked)">${a}</label>`).join('')}</div><div class="pv">${k.ac.map(esc).join('، ')||'—'}</div></td>
+   <td style="width:26%"><div class="chk ed">${low.map(s=>`<label><input type="checkbox" ${k.st.includes(s.name)?'checked':''} onchange="tog(S.skills[${ki}].st,'${esc(s.name).replace(/'/g,"\\'")}',this.checked)">${esc(s.name)}</label>`).join('')||'—'}</div><div class="pv">${k.st.map(esc).join('، ')||'—'}</div></td>
+   <td class="ed" style="width:30px"><button class="del" onclick="S.skills.splice(${ki},1);save();renderPlan()">×</button></td></tr>`}).join('');
+  const fol=low.map(s=>{const f=S.follow[s.name]||{};const after=num(f.a);const st=after==null?'':after/T*100>=R?'<span class="chip" style="background:#e3f6f2;color:#1f7d6a">تحسّنت ✓</span>':'<span class="chip" style="background:#fff1dc;color:#b26a00">تحتاج متابعة</span>';
+   return`<tr><td class="t">${esc(s.name)}</td><td>${esc(s.cls)}</td><td>${f1(s.sc)}</td><td style="width:110px"><input inputmode="decimal" value="${esc(f.a||'')}" placeholder="بعد العلاج" oninput="(S.follow['${esc(s.name).replace(/'/g,"\\'")}']=S.follow['${esc(s.name).replace(/'/g,"\\'")}']||{}).a=this.value;save()" onchange="renderPlan()"></td><td>${st}</td></tr>`}).join('');
+  const done=low.filter(s=>num((S.follow[s.name]||{}).a)!=null),imp=done.filter(s=>num(S.follow[s.name].a)/T*100>=R);
+  $('plan').innerHTML=`${hdr('الخطة العلاجية والإثرائية')}
+  <div class="kp" style="grid-template-columns:repeat(4,1fr)"><div><b class="r">${AR(low.length)}</b><span>طالبة في الخطة العلاجية (أقل من ${AR(R)}٪)</span></div><div><b class="g">${AR(top.length)}</b><span>طالبة في الخطة الإثرائية (${AR(E)}٪ فأعلى)</span></div><div><b>${esc($('dur').value)}</b><span>مدة التنفيذ</span></div><div><b class="g">${done.length?AR(Math.round(imp.length/done.length*100))+'٪':'—'}</b><span>نسبة التحسّن بعد العلاج</span></div></div>
+  <div class="sec"><h4>أولًا: الخطة العلاجية – المهارات والإجراءات</h4><table class="pl-t"><tr><th>المهارة غير المتقنة</th><th>الإجراءات والاستراتيجيات</th><th>الطالبات المستهدفات</th><th class="ed"></th></tr>${skRows}</table>
+   <div class="row ed" style="margin-top:8px"><button class="btn ghost" onclick="S.skills.push({sk:'',st:[],ac:[]});save();renderPlan()">＋ إضافة مهارة</button><button class="btn ghost" onclick="S.skills.forEach(k=>{if(!k.st.length)k.st=LOWN.slice()});save();renderPlan()">تحديد كل الطالبات للمهارات الفارغة</button></div></div>
+  <div class="sec"><h4>ثانيًا: الخطة الإثرائية</h4><p style="margin:0 0 6px;font-size:14px"><b>الطالبات:</b> ${top.map(s=>esc(s.name)).join('، ')||'—'}</p>
+   <div class="chk ed">${ENR.map(a=>`<label><input type="checkbox" ${S.enr.includes(a)?'checked':''} onchange="tog(S.enr,'${a}',this.checked)">${a}</label>`).join('')}</div><div class="pv"><b>الأنشطة:</b> ${S.enr.map(esc).join('، ')||'—'}</div></div>
+  <div class="sec"><h4>ثالثًا: متابعة الأثر (قبل العلاج وبعده)</h4><p class="hint ed">اكتبي درجة الطالبة في التقويم بعد العلاج فتظهر حالتها تلقائيًا.</p>
+   <table class="rt"><tr><th>الطالبة</th><th>الفصل</th><th>قبل العلاج</th><th>بعد العلاج</th><th>الحالة</th></tr>${fol||'<tr><td colspan="5">—</td></tr>'}</table></div>${sig()}`}
+function tog(arr,v,on){const i=arr.indexOf(v);if(on&&i<0)arr.push(v);if(!on&&i>=0)arr.splice(i,1);save();if(document.getElementById('s3').style.display!=='none')renderPlan()}
+function tab(n){[1,2,3].forEach(i=>{$('s'+i).style.display=i===n?'':'none';$('t'+i).classList.toggle('on',i===n)});if(n===2)renderReport();if(n===3)renderPlan();window.scrollTo(0,0)}
+function printPart(w){tab(w==='r'?2:3);setTimeout(()=>window.print(),300)}
+load();renderClasses();
+</script>
+</body></html>
