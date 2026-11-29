@@ -317,7 +317,7 @@ body{font-weight:500}
   <div class="intro">
     <h1 id="title">ملف نواتج التعلم</h1>
     <div class="school" id="school"></div>
-    <div class="who">مسؤولة الملف: ناهد علي عطار<i>|</i>مديرة المدرسة: هناء إبراهيم بسيوني</div>
+    <div class="who">منسقة التحصيل الدراسي: ناهد علي عطار<i>|</i>مديرة المدرسة: هناء إبراهيم بسيوني</div>
   </div>
   <div id="app"></div>
   <footer id="foot"></footer>
@@ -702,7 +702,7 @@ async function load(fresh){
   foot();route();if(STATS==null||fresh)loadStats();
 }
 function foot(){const L=[['intro','التعريف بالملف'],['committee','لجنة التحصيل'],['baseline','نتائج العام السابق'],['plans','الخطط والبرامج']];
-  document.getElementById('foot').innerHTML=`<div class="f-links">${L.map(([k,t])=>`<a onclick="go('${k}')">${t}</a>`).join('<i>|</i>')}</div><div class="f-who">مسؤولة الملف: ناهد علي عطار<i>|</i>مديرة المدرسة: هناء إبراهيم بسيوني</div>${UPDATED?`<div class="sync">آخر مزامنة: ${new Date(UPDATED).toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'})}<button onclick="load(true)">تحديث الآن</button></div>`:''}`}
+  document.getElementById('foot').innerHTML=`<div class="f-links">${L.map(([k,t])=>`<a onclick="go('${k}')">${t}</a>`).join('<i>|</i>')}</div><div class="f-who">منسقة التحصيل الدراسي: ناهد علي عطار<i>|</i>مديرة المدرسة: هناء إبراهيم بسيوني</div>${UPDATED?`<div class="sync">آخر مزامنة: ${new Date(UPDATED).toLocaleTimeString('ar-SA',{hour:'numeric',minute:'2-digit'})}<button onclick="load(true)">تحديث الآن</button></div>`:''}`}
 
 /* ---------- بيانات العرض التجريبي ---------- */
 function demo(){
