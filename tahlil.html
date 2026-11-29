@@ -51,7 +51,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{backgr
 .pl-t input,.pl-t select,.pl-t textarea{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:6px;font-size:14px;background:#fff}
 .chk{display:flex;flex-wrap:wrap;gap:6px}.chk label{display:flex;align-items:center;gap:5px;background:#f6f3fc;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;color:var(--ink);font-weight:600;cursor:pointer}.chk label input{margin:0;width:auto}
 .pv{display:none}
-@media(max-width:760px){.kp{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.steps button{font-size:13px;padding:10px 4px}.top h1{font-size:20px}.top img{height:44px}}
+@media(max-width:760px){table.ent td.s{width:70px}table.ent td.x{width:22px}table.ent td.n{width:22px}table.ent input{font-size:14px;padding:7px 6px}.kp{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.steps button{font-size:13px;padding:10px 4px}.top h1{font-size:20px}.top img{height:44px}}
 @media print{
   @page{size:A4;margin:10mm}
   body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -80,7 +80,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{backgr
    <label>الصف<input id="grade" value="الأول الثانوي"></label>
   </div></div>
  <div class="card"><h2>رصد الدرجات</h2>
-  <div class="row" style="margin-bottom:10px"><span style="font-weight:800;color:var(--p)">فصولي:</span><span class="chk" id="mycls"><label><input type="checkbox" value="أولى ١" checked>أولى ١</label><label><input type="checkbox" value="أولى ٢" checked>أولى ٢</label><label><input type="checkbox" value="أولى ٣" checked>أولى ٣</label></span><button class="btn green" onclick="fillAll()">📋 تجهيز فصولي بأسماء الطالبات</button></div><p class="hint">حدّدي الفصول التي تدرّسينها ثم اضغطي الزر الأخضر، فتُجهَّز جداولها بأسماء الطالبات كما في كشوف الفصول، ثم اكتبي الدرجات فقط (Enter ينقلك للطالبة التالية). ويمكن أيضًا: لكل فصل جدول. اكتبي الاسم والدرجة، أو الصقي عمودين من Excel أو نور في المربع (الاسم ثم الدرجة) واضغطي «إدراج». الغائبة: اكتبي «غ» أو اتركي الدرجة فارغة.</p>
+  <p class="hint">اختاري الفصل فتظهر أسماء طالباته جاهزة، ثم اكتبي درجة كل طالبة (زر Enter ينقلك للطالبة التالية). الغائبة: اكتبي «غ». إن كنتِ تدرّسين أكثر من فصل اضغطي «إضافة فصل».</p>
   <div id="classes"></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
   <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة.</div>
@@ -111,7 +111,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:13.5px}table.rt th{backgr
 <script>
 const KEY='nawatij_tahlil_v1';
 const LV=[['ممتاز',90,'#1f9d6a'],['جيد جدًا',80,'#2f7fc1'],['جيد',65,'#7a5ae0'],['مقبول',50,'#e39a1c'],['ضعيف',0,'#d9534f']];
-const CLS=['أولى ١','أولى ٢','أولى ٣','ثانية ١','ثانية ٢','ثانية ٣','ثالثة ١','ثالثة ٢','ثالثة ٣'];
+const CLS=['أولى ١','أولى ٢','أولى ٣'];
 const STR=['تعليم مصغّر لمجموعة صغيرة','تعلّم الأقران','أوراق عمل متدرّجة','خطة علاجية إلكترونية تفاعلية','فيديو شرح قصير','ألعاب تعليمية رقمية','واجب علاجي على المنصة','حصة دعم إضافية','تواصل مع ولي الأمر'];
 const ENR=['مسابقات ومسائل تحدٍّ','مشروع بحثي قصير','قيادة مجموعة (معلمة صغيرة)','منصات إثرائية إلكترونية','مسائل أولمبياد/موهبة','إعداد محتوى رقمي للزميلات'];
 let S={classes:[{cls:'أولى ١',rows:[]}],skills:[{sk:'',st:[]}],enr:[],follow:{}};
@@ -142,14 +142,13 @@ async function fillAll(){const mine=[...document.querySelectorAll('#mycls input:
   S.classes.forEach(c=>{if(R[c.cls]&&mine.includes(c.cls)){const old={};c.rows.forEach(r=>{if(r[0].trim())old[r[0].trim()]=r[1]});c.rows=R[c.cls].map(n=>[n,old[n]??''])}});save();renderClasses()}
 /* ---------- الرصد ---------- */
 function renderClasses(){$('classes').innerHTML=S.classes.map((c,ci)=>{
-  if(c.rows.length<5)while(c.rows.length<5)c.rows.push(['','']);
-  return`<div class="cls"><div class="cls-h"><select onchange="S.classes[${ci}].cls=this.value;save()">${CLS.map(x=>`<option ${x===c.cls?'selected':''}>${x}</option>`).join('')}</select>
+  
+  return`<div class="cls"><div class="cls-h"><select onchange="S.classes[${ci}].cls=this.value;S.classes[${ci}].rows=[];save();fillNames(${ci})">${CLS.map(x=>`<option ${x===c.cls?'selected':''}>${x}</option>`).join('')}</select>
   <span class="hint" style="margin:0" id="cnt${ci}"></span><button class="del" title="حذف الفصل" onclick="if(confirm('حذف هذا الفصل؟')){S.classes.splice(${ci},1);save();renderClasses()}">🗑</button></div>
-  <div class="row" style="margin-bottom:8px"><button class="btn" onclick="fillNames(${ci})">📋 تعبئة الأسماء من كشف الفصل</button></div><textarea class="paste" id="ps${ci}" placeholder="أو الصقي هنا من Excel: عمود الاسم ثم عمود الدرجة (كل طالبة في سطر)"></textarea>
-  <div class="row" style="margin:6px 0 10px"><button class="btn ghost" onclick="pasteIn(${ci})">إدراج</button></div>
+  
   <table class="ent"><tr><th></th><th>اسم الطالبة</th><th>الدرجة</th><th></th></tr>
   ${c.rows.map((r,ri)=>`<tr><td class="n">${AR(ri+1)}</td><td><input value="${esc(r[0])}" oninput="S.classes[${ci}].rows[${ri}][0]=this.value;save()"></td><td class="s"><input class="sc" inputmode="decimal" value="${esc(r[1])}" oninput="setSc(${ci},${ri},this)" onkeydown="nextSc(event,this)"></td><td class="x"><button class="del" onclick="S.classes[${ci}].rows.splice(${ri},1);save();renderClasses()">×</button></td></tr>`).join('')}</table>
-  <div class="row" style="margin-top:6px"><button class="btn ghost" onclick="for(let i=0;i<5;i++)S.classes[${ci}].rows.push(['','']);save();renderClasses()">＋ ٥ صفوف</button></div></div>`}).join('');
+  <div class="row" style="margin-top:6px"><button class="btn ghost" onclick="S.classes[${ci}].rows.push(['','']);save();renderClasses()">＋ طالبة</button></div></div>`}).join('');
   S.classes.forEach((c,ci)=>updCnt(ci));document.querySelectorAll('input.sc').forEach(validate)}
 function updCnt(ci){const c=S.classes[ci];const t=c.rows.filter(r=>num(r[1])!=null).length,a=c.rows.filter(r=>r[0].trim()&&num(r[1])==null).length;const el=$('cnt'+ci);if(el)el.textContent=`مرصود: ${AR(t)}${a?` · لم تُرصد بعد أو غائبة: ${AR(a)}`:''}`}
 function validate(inp){const v=num(inp.value),T=+$('tot').value||0;inp.classList.toggle('bad',v!=null&&(v<0||v>T))}
@@ -158,7 +157,7 @@ function nextSc(e,inp){if(e.key==='Enter'){e.preventDefault();const all=[...docu
 function pasteIn(ci){const t=$('ps'+ci).value.trim();if(!t)return;const rows=t.split(/\r?\n/).map(l=>{const p=l.split(/\t|,|؛|;/).map(x=>x.trim()).filter((x,i,a)=>x!==''||i<a.length);
   let name=p[0]||'',sc=p.length>1?p[p.length-1]:'';if(num(name)!=null&&p.length>1){[name,sc]=[p[1],p[0]]}if(p.length===1&&num(p[0])!=null){name='';sc=p[0]}return[name,sc]}).filter(r=>r[0]||r[1]);
   const c=S.classes[ci];c.rows=c.rows.filter(r=>r[0].trim()||String(r[1]).trim()).concat(rows);$('ps'+ci).value='';save();renderClasses()}
-function addClass(){const used=S.classes.map(c=>c.cls);S.classes.push({cls:CLS.find(x=>!used.includes(x))||CLS[0],rows:[]});save();renderClasses()}
+function addClass(){const used=S.classes.map(c=>c.cls);const n=CLS.find(x=>!used.includes(x));if(!n){alert('أُضيفت الفصول الثلاثة');return}S.classes.push({cls:n,rows:[]});save();renderClasses();fillNames(S.classes.length-1)}
 /* ---------- الحسابات ---------- */
 function data(){const T=+$('tot').value||20;const C=S.classes.map(c=>{const st=c.rows.filter(r=>r[0].trim()||num(r[1])!=null).map((r,i)=>({name:r[0].trim()||('طالبة '+AR(i+1)),sc:num(r[1])}));
   const ok=st.filter(s=>s.sc!=null);return{cls:c.cls,st,ok,abs:st.length-ok.length}}).filter(c=>c.st.length);
@@ -216,6 +215,7 @@ function renderPlan(){const{T,all}=data();const R=+$('thrR').value||65,E=+$('thr
 function tog(arr,v,on){const i=arr.indexOf(v);if(on&&i<0)arr.push(v);if(!on&&i>=0)arr.splice(i,1);save();if(document.getElementById('s3').style.display!=='none')renderPlan()}
 function tab(n){[1,2,3].forEach(i=>{$('s'+i).style.display=i===n?'':'none';$('t'+i).classList.toggle('on',i===n)});if(n===2)renderReport();if(n===3)renderPlan();window.scrollTo(0,0)}
 function printPart(w){tab(w==='r'?2:3);setTimeout(()=>window.print(),300)}
-load();renderClasses();
+load();S.classes=S.classes.filter(c=>CLS.includes(c.cls));if(!S.classes.length)S.classes=[{cls:'أولى ١',rows:[]}];renderClasses();
+S.classes.forEach((c,i)=>{if(!c.rows.some(r=>r[0].trim()))setTimeout(()=>fillNames(i),300*(i+1))});
 </script>
 </body></html>
