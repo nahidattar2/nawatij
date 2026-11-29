@@ -17,7 +17,7 @@
 :root{--p:#4a22a3;--p2:#6a46c8;--bg:#f6f2fd;--line:#e2d9f6;--ink:#1d1838;--mut:#6f6a88;--g:#1f9d6a;--b:#2f7fc1;--v:#7a5ae0;--o:#e39a1c;--r:#d9534f}
 *{box-sizing:border-box}body{margin:0;font-family:'CairoL',Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-weight:500}
 button,input,select,textarea{font-family:inherit}
-.top{background:linear-gradient(180deg,#3d1b8c,#4b2588 70%,#7a46a2);color:#fff;padding:18px 20px 30px}
+.top{background:linear-gradient(135deg,#3a1a86 0%,#5a1f97 45%,#8a1b84 75%,#a3166f 100%);color:#fff;padding:18px 20px 30px}
 .top .in{max-width:1100px;margin:auto;text-align:center}
 .top h1{margin:0;font-size:26px;font-weight:800}.top p{margin:2px 0 0;color:#e6dcff;font-size:14px}.top img{height:42px;display:block;margin:0 auto 10px}
 .steps{max-width:1100px;margin:-14px auto 0;display:flex;gap:8px;padding:0 14px;position:relative}
@@ -40,7 +40,7 @@ table.ent input.sc{text-align:center;font-weight:800}table.ent input.bad{border-
 .note{background:#fff8e6;border:1px solid #f3dfa8;color:#7a5600;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:10px}
 /* ===== التقرير ===== */
 .sheet{background:#fff;border-radius:16px;border:1.5px solid var(--line);padding:22px;margin-bottom:16px}
-.rh{text-align:center;background:linear-gradient(180deg,#43207f,#4b2588 75%,#7a46a2);color:#fff;border-radius:14px;padding:14px 18px}.rh small{display:block}
+.rh{text-align:center;background:linear-gradient(135deg,#3a1a86 0%,#5a1f97 45%,#8a1b84 75%,#a3166f 100%);color:#fff;border-radius:14px;padding:14px 18px}.rh small{display:block}
 .rh small{color:#e6dcff;font-weight:700}.rh h3{margin:0;font-size:22px;font-weight:800}.rh p{margin:0;font-size:13px;color:#e6dcff}.rh img{height:38px;display:block;margin:0 auto 8px}
 .kp{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}.kp div{border:1.5px solid var(--line);border-radius:12px;text-align:center;padding:8px 4px}
 .kp b{display:block;font-size:22px;font-weight:800;color:var(--p)}.kp span{font-size:12.5px;color:var(--mut)}.kp b.g{color:var(--g)}.kp b.r{color:var(--r)}
@@ -120,7 +120,7 @@ html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
  <div class="card">
   <div id="classes"></div>
   <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
-  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٢٧)</span></div>
+  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٢٨)</span></div>
  </div>
  <div class="row noprint"><button class="btn" onclick="tab(2)">عرض التحليل ←</button></div>
 </section>
