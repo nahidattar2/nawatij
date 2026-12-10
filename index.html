@@ -345,6 +345,7 @@ body{font-weight:500}
 .qd-row b{display:block;color:var(--ink);font-size:15.5px}.qd-row small{color:var(--muted);font-size:13.5px}.qd-ic{font-size:26px;text-align:center}
 .qd-pend{background:#fff8e6;border:1px dashed #e0a52b;color:#8a6410;border-radius:12px;padding:10px 14px;font-size:14.5px;margin-bottom:14px}
 .qd-sec{margin-top:18px}
+.qd-chips{display:flex;flex-wrap:wrap;gap:8px}.qd-chips span{background:var(--pl2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700;color:var(--ink)}.qd-chips .g{background:#e3f6f2;border-color:#bfe8de;color:#14705f}.qd-chips .r{background:#fdecec;border-color:#f3c9c8;color:#a33a37}
 @media(max-width:760px){.qd-kpis{grid-template-columns:repeat(2,1fr)}.qd-kpis.sm{grid-template-columns:repeat(3,1fr)}.qd-2{grid-template-columns:1fr}.qd-tl{grid-template-columns:1fr}.qd-ti{border-top:0;border-right:4px solid #c9bdf0;padding:4px 14px 8px 0}.qd-ti em{top:4px;right:-10px}}
 </style><style data-cairo-btn>button,input,select,textarea,a.b,.b,.sheet,.cp,.btn,[role=button],.apptools button{font-family:Cairo,"Geeza Pro",Tahoma,sans-serif!important}</style></head>
 <body>
@@ -611,13 +612,13 @@ const QD={
   team:{k:'ناهد علي عطار · سهام الزهراني · أفنان الشريف',l:'مسفرة إبراهيم المتعاني · سحر الحارثي · وفاء هزازي'},
   k:{
     tests:[
-      {n:'الاختبار التشخيصي',sub:'٢٠ سؤالًا · ٢٥ دقيقة · ١٢ و١٤ أكتوبر ٢٠٢٦م',took:'55 / 57',avg:'12.3',pct:62,file:'13_nFAK3e09yDcSZG6BB5tzPO0ODBNG_e',
+      {n:'الاختبار التشخيصي',sub:'٢٠ سؤالًا · ٢٥ دقيقة · ١٢ و١٤ أكتوبر ٢٠٢٦م',took:'55 / 57',avg:'12.3',pct:62,file:'1yPXMP6VPIQxQkAhepeJ1OhK2Bv-8rHcq',
         dom:[['البيانات',83],['الجبر',62],['الهندسة',54],['الحساب',48]],
         lv:[['ممتاز (١٧–٢٠)',9,'#1f9d86'],['جيد جدًا (١٣–١٦)',19,'#5b2fc0'],['متوسط (٩–١٢)',18,'#e0a52b'],['يحتاج دعمًا (٨ فأقل)',9,'#d9534f']],
         cls:[['أولى ١','18 / 20',64],['أولى ٢','19 / 19',56],['أولى ٣','18 / 18',65]],
         weak:[['خصم ٢٠٪ والسعر الأصلي (النسبة العكسية)',24],['قطر المستطيل (فيثاغورس)',35],['نسبة مساحات المثلثات المتشابهة',42],['الفرق بين مربعين',44]],
         strong:[['ترتيب القيم والوسيط',95],['المنوال',95],['معادلة خطية بسيطة',89],['مجموع زوايا المثلث',85]]},
-      {n:'اختبار القدرات الكمي (١)',sub:'٢٠ سؤالًا · تأسيس ٦ · متوسط ١٠ · عالٍ ٤',took:'52',avg:'13.1',pct:65,file:'1S549X-LYB_tjpiutB3a2IWIS_bC_BtAi',
+      {n:'اختبار القدرات الكمي (١)',sub:'٢٠ سؤالًا · تأسيس ٦ · متوسط ١٠ · عالٍ ٤',took:'52',avg:'13.1',pct:65,file:'1M2x9_T9TpiYv7wi5dSVzqXaYzcvEFRUM',
         dom:null,
         lv:[['متميزة (١٨–٢٠)',9,'#1f9d86'],['جيدة (١٥–١٧)',13,'#5b2fc0'],['مقبولة (١٢–١٤)',11,'#e0a52b'],['تحتاج دعمًا (أقل من ١٢)',19,'#d9534f']],
         cls:[['أولى ١','20',66],['أولى ٢','16',66],['أولى ٣','16',63]],
@@ -625,24 +626,24 @@ const QD={
         strong:null}],
     impact:[['النسبة العكسية (الخصم)',24,50],['فيثاغورس (الوتر)',35,40],['المتوسط العام للاختبار',62,65]],
     remedial:[
-      ['الحساب','٣١ طالبة','النسبة المئوية العكسية: «السعر بعد الخصم يمثل (١٠٠ − الخصم)٪ من الأصلي»، التمييز بين التناسب الطردي والعكسي، تقسيم المقدار بنسبة.'],
-      ['الهندسة','٢٦ طالبة','بطاقة قوانين (المحيط ٢πنق، المساحة πنق²، مساحة المثلث ½ × القاعدة × الارتفاع)، قطر المستطيل = وتر ⇐ فيثاغورس، نسبة المساحات = مربع نسبة الأطوال.'],
-      ['الجبر','١٥ طالبة','مقارنة (أ+ب)(أ−ب) بـ (أ−ب)² بأمثلة عددية، قلب إشارة المتباينة عند الضرب في عدد سالب فقط، التعويض بالسالب داخل الأقواس.'],
-      ['العمل المشترك والمقارنات','١٩ طالبة (اختبار ١)','جمع معدلي العمل ١/٤ + ١/١٢ = ١/٣ ⇐ ٣ ساعات، ومقارنة الكسر بمربعه.']],
-    enrich:[['البيانات','٢٤ طالبة','مسائل الاحتمال المركّب وقراءة التمثيلات البيانية المعقدة.'],['المتميزات','٩ طالبات','أسئلة المستوى العالي ومسابقات التحدي وقيادة مجموعات التعلم.']],
-    steps:['تدريب ١٠ دقائق في بداية كل حصة على أضعف مهارة.','إعادة قياس كل أسبوعين بتقويم تكويني على المهارات نفسها.','متابعة فردية للطالبات دون ١٢ درجة.','المتقنات يقدن مجموعات التعلم.']},
-  l:{team:'مسفرة إبراهيم المتعاني · سحر الحارثي · وفاء هزازي',file:'1Fpt7CHIs4Ms_X6A6iLU5eZhoRkgU2HYL',diag:'17c8cMy2KdAoyAWhj4x_oC8abjU5FnqXj',
+      ['الحساب','٣١ طالبة','النسبة العكسية · التناسب الطردي والعكسي'],
+      ['الهندسة','٢٦ طالبة','فيثاغورس · قوانين المساحة · التشابه'],
+      ['الجبر','١٥ طالبة','الفرق بين مربعين · المتباينات'],
+      ['العمل المشترك والمقارنات','١٩ طالبة (اختبار ١)','معدلات العمل · مقارنة الكسور']],
+    enrich:[['البيانات','٢٤ طالبة','الاحتمال المركّب · التمثيلات المعقدة'],['المتميزات','٩ طالبات','أسئلة المستوى العالي · قيادة المجموعات']],
+    steps:['١٠ دقائق كل حصة على أضعف مهارة','إعادة القياس كل أسبوعين','متابعة فردية دون ١٢ درجة','المتقنات يقدن المجموعات']},
+  l:{team:'مسفرة إبراهيم المتعاني · سحر الحارثي · وفاء هزازي',file:'1LRrjVoS7k5eYLExt23J9XIqFBLWeNKMi',diag:'1D1iQkVGAMS-CA4bS0tkJAUh6cvobJgpf',
     skills:[
-      {n:'التناظر اللفظي',took:47,pct:89,full:25,hi:94,lo:81,note:'إتقان التضاد والسبب والنتيجة والوعاء والمحتوى؛ الخلط بين «مرحلة واكتمال» و«الجزء والكل».'},
-      {n:'المفردة الشاذة',took:43,pct:88,full:20,hi:93,lo:81,note:'تمييز واضح للأشكال والظواهر والمعاني المتقاربة؛ تعزيز التمييز بين الأماكن والأنشطة.'},
-      {n:'إكمال الجمل',took:42,pct:77,full:11,hi:93,lo:55,note:'فهم جيد للأقوال المأثورة؛ تدريب على الدلالة الدقيقة وفهم العقود الزمنية.'},
-      {n:'الخطأ السياقي',took:41,pct:60,full:5,hi:85,lo:20,note:'المهارة الأضعف: الخلط بين الكلمات المتقاربة (تسمع/تنصت، مرارة/مرارته) ← تدريب علاجي.'}]},
+      {n:'التناظر اللفظي',took:47,pct:89,full:25,hi:94,lo:81,note:'يُعزَّز: علاقة «مرحلة واكتمال»'},
+      {n:'المفردة الشاذة',took:43,pct:88,full:20,hi:93,lo:81,note:'يُعزَّز: التمييز بين الأماكن والأنشطة'},
+      {n:'إكمال الجمل',took:42,pct:77,full:11,hi:93,lo:55,note:'يُعزَّز: الدلالة الدقيقة والعقود الزمنية'},
+      {n:'الخطأ السياقي',took:41,pct:60,full:5,hi:85,lo:20,note:'الأضعف: الكلمات المتقاربة ← خطة علاجية'}]},
   res:[
-    ['📘','مذكرة / دليل الطالبة — القدرات الكمي (طويق)','المرجع الأساسي لحصص التدريب الكمي.','14J8MdLs7-FRQMil0Zn-aHANns-7lpSnt'],
-    ['📗','مذكرة / دليل الطالبة — القدرات اللفظي (طويق)','المرجع الأساسي لحصص التدريب اللفظي.','1AWuSACuetQlWq0WsExKwiVr_VDkjdvUM'],
-    ['🔑','مفاتيح القدرات الكمية','١٠٠ سؤال بمفاتيح الحل.','1v0kXIaqHrO9XjpARLzzodSjpcWmYbFKC'],
-    ['🧭','المرشد الذكي للقسم اللفظي (إثرائي)','مذكرة الفريق اللفظي: التأسيس + مفاتيح الحل لكل مهارة.','1VAJGXboCG9lBoiBiH-HC6oao2-QUMQG_'],
-    ['📝','الاختبار التشخيصي — القسم اللفظي','نماذج الاختبار التشخيصي للمهارات الأربع.','17c8cMy2KdAoyAWhj4x_oC8abjU5FnqXj']],
+    ['📘','مذكرة / دليل الطالبة — القدرات الكمي (طويق)','المرجع الأساسي لحصص التدريب الكمي.','1VFyH1H0RqXb85GukvyefJ_wuqH4zaHUw'],
+    ['📗','مذكرة / دليل الطالبة — القدرات اللفظي (طويق)','المرجع الأساسي لحصص التدريب اللفظي.','13ir4MvHdki4Vteu8XV1ihHVc0Q_TJdkh'],
+    ['🔑','مفاتيح القدرات الكمية','١٠٠ سؤال بمفاتيح الحل.','1IlSVNWMpYbsWUBGe8etjo_4tpLZtcwLr'],
+    ['🧭','المرشد الذكي للقسم اللفظي (إثرائي)','مذكرة الفريق اللفظي: التأسيس + مفاتيح الحل لكل مهارة.','12HtH7GIPOvlOHuUaB14gS_idLrY3T0B0'],
+    ['📝','الاختبار التشخيصي — القسم اللفظي','نماذج الاختبار التشخيصي للمهارات الأربع.','1D1iQkVGAMS-CA4bS0tkJAUh6cvobJgpf']],
   elearn:[
     ['🏁','سباق الموهوبات — اختبار القدرات الكمي (١)','مسابقة مباشرة بلوحة صدارة أثناء الحصة','https://nahidattar2.github.io/qudrat/qudrat-1-board.html'],
     ['🏆','لوحة اختبار القدرات الكمي (٢)','نتائج فورية لكل طالبة','https://nahidattar2.github.io/qudrat/qudrat-2-board.html'],
@@ -662,15 +663,10 @@ function qdHome(){const K=QD.k.tests;return`
  <div class="qd-kpis">${QD.kpi.map(k=>`<div class="qd-kpi"><span>${k[2]}</span><b>${k[0]}</b><small>${k[1]}</small></div>`).join('')}</div>
  <div class="qd-card"><h4>🔁 دورة البرنامج: أسبوع اختبار ← أسبوع تدريب</h4><div class="qd-tl">${QD.timeline.map(x=>`<div class="qd-ti ${x.st}"><em></em><small>${x.d}</small><b>${x.t}</b><span>${x.s}</span></div>`).join('')}</div></div>
  <div class="qd-2">
-  <div class="qd-card"><h4>📈 مؤشر الأثر (الكمي)</h4><p class="qd-mut">نسبة الإجابة الصحيحة في المهارة نفسها: التشخيصي ← الاختبار (١)</p>${QD.k.impact.map(x=>`<div class="qd-imp"><span>${x[0]}</span><div><i style="width:${x[1]}%"></i><i class="b" style="width:${x[2]}%"></i></div><b>${x[1]}٪ ← ${x[2]}٪ <em>(+${x[2]-x[1]})</em></b></div>`).join('')}<div class="qd-leg"><span><em style="background:#c9bdf0"></em>التشخيصي</span><span><em style="background:#5b2fc0"></em>الاختبار (١)</span></div></div>
-  <div class="qd-card"><h4>🎯 الخلاصة في سطور</h4><ul class="qd-ul">
-   <li>أقوى مجال: <b>البيانات ٨٣٪</b> · أضعف مجال: <b>الحساب ٤٨٪</b></li>
-   <li>المتميزات في الكمي: <b>٩ طالبات</b> في كل اختبار</li>
-   <li>اللفظي: أقوى مهارة <b>التناظر اللفظي ٨٩٪</b> · أضعفها <b>الخطأ السياقي ٦٠٪</b></li>
-   <li>لكل مجال ضعيف <b>خطة علاجية</b> ولكل مجال متقن <b>خطة إثرائية</b></li>
-   <li>التدريب الإلكتروني بالمسابقة في كل حصة مع لوحة صدارة</li></ul></div>
+  <div class="qd-card"><h4>📈 مؤشر الأثر (الكمي)</h4>${QD.k.impact.map(x=>`<div class="qd-imp"><span>${x[0]}</span><div><i style="width:${x[1]}%"></i><i class="b" style="width:${x[2]}%"></i></div><b>${x[1]}٪ ← ${x[2]}٪ <em>(+${x[2]-x[1]})</em></b></div>`).join('')}<div class="qd-leg"><span><em style="background:#c9bdf0"></em>التشخيصي</span><span><em style="background:#5b2fc0"></em>الاختبار (١)</span></div></div>
+  <div class="qd-card"><h4>🎯 الخلاصة</h4><div class="qd-chips"><span class="g">✅ أقوى: البيانات ٨٣٪ · التناظر اللفظي ٨٩٪</span><span class="r">⚠️ أضعف: الحساب ٤٨٪ · الخطأ السياقي ٦٠٪</span><span>🌟 ٩ متميزات في الكمي</span><span>🩹 خطة علاجية وإثرائية لكل مجال</span></div></div>
  </div>
- <div class="qd-card qd-team"><h4>👥 فريق المبادرة «قفزة القدرات»</h4><div><b>الكمي:</b> ${QD.team.k}</div><div><b>اللفظي:</b> ${QD.team.l}</div><div class="qd-quote">«قفزتك تبدأ بخطوة… وكل تدريب يقرّبك من هدفك» 🌟</div></div>`}
+ <div class="qd-card qd-team"><h4>👥 فريق المبادرة «قفزة القدرات»</h4><div><b>الكمي:</b> ${QD.team.k}</div><div><b>اللفظي:</b> ${QD.team.l}</div></div>`}
 function qdK(){return QD.k.tests.map(t=>`<div class="qd-card"><div class="qd-h"><h4>➗ ${t.n}</h4>${qdOrig(t.file,'التحليل الأصلي في الدرايف')}</div><p class="qd-mut">${t.sub}</p>
  <div class="qd-kpis sm"><div class="qd-kpi"><b>${t.took}</b><small>أدّين الاختبار</small></div><div class="qd-kpi"><b>${t.avg} / 20</b><small>متوسط الدرجة</small></div><div class="qd-kpi"><b>${t.pct}٪</b><small>الأداء العام</small></div></div>
  <div class="qd-2"><div>${t.dom?`<h5>نسبة الإتقان في كل مجال</h5>${t.dom.map(d=>qdBar(d[0],d[1])).join('')}`:''}<h5>مقارنة الفصول</h5>${t.cls.map(c=>qdBar(c[0]+' <small>('+c[1]+')</small>',c[2])).join('')}</div>
@@ -684,21 +680,20 @@ function qdL(){const L=QD.l;return`<div class="qd-card"><div class="qd-h"><h4>�
  <div class="qd-grid">${L.skills.map(s=>`<div class="qd-mini"><b>${s.n}</b><div class="qd-big">${s.pct}٪</div><small>${s.took} طالبة · ${s.full} درجة كاملة · أعلى سؤال ${s.hi}٪ · أدنى ${s.lo}٪</small><p>${s.note}</p></div>`).join('')}</div></div>
  <div class="qd-card"><div class="qd-h"><h4>📝 الاختبار التشخيصي — القسم اللفظي</h4>${qdOrig(L.diag,'نماذج الاختبار')}</div><p class="qd-mut">المهارات: التناظر اللفظي · المفردة الشاذة · الخطأ السياقي · إكمال الجمل</p></div>
  <div class="qd-pend">⏳ تحليل اختبار أكاديمية طويق (اللفظي) يُضاف فور وصوله.</div>`}
-function qdEN(){return`<div class="qd-card"><h4>🌐 مبادرة التدريب والاختبار باللغة الإنجليزية</h4>
- <p>مسار جديد داخل برنامج «قفزة القدرات» للطالبات اللاتي يفضّلن التدريب والاختبار باللغة الإنجليزية، بالمحتوى نفسه ودورة «أسبوع اختبار ← أسبوع تدريب» نفسها.</p>
- <div class="qd-kpis sm"><div class="qd-kpi"><b>٥ تقريبًا</b><small>طالبات المسار الإنجليزي</small></div><div class="qd-kpi"><b>أشواق عبد الحليم</b><small>المدربة · معلمة اللغة الإنجليزية</small></div><div class="qd-kpi"><b>جديد</b><small>حالة المسار</small></div></div>
- <h5>📍 الوضع الحالي</h5><ul class="qd-ul"><li>اختبارات المدرسة (التشخيصي والاختبار ١): أدّتها الطالبات <b>بالعربية</b>.</li><li>اختبار أكاديمية طويق: أدّته طالبات المسار <b>بالإنجليزية</b>.</li><li>التدريب بالإنجليزية يبدأ قريبًا مع المعلمة أشواق عبد الحليم.</li></ul>
- <div class="qd-pend">⏳ تُضاف مقارنة نتائج طالبات المسار الإنجليزي بالمسار العربي عند وصول تحليل اختبار طويق.</div></div>`}
+function qdEN(){return`<div class="qd-card"><h4>🌐 مسار التدريب والاختبار بالإنجليزية</h4>
+ <div class="qd-kpis sm"><div class="qd-kpi"><b>٥</b><small>طالبات تقريبًا</small></div><div class="qd-kpi"><b>أشواق عبد الحليم</b><small>المدربة</small></div><div class="qd-kpi"><b>جديد</b><small>يبدأ التدريب قريبًا</small></div></div>
+ <div class="qd-chips"><span>اختبارات المدرسة: بالعربية</span><span class="g">اختبار طويق: بالإنجليزية</span></div>
+ <div class="qd-pend" style="margin-top:12px">⏳ مقارنة المسارين بعد وصول تحليل طويق</div></div>`}
 function qdPlans(){const K=QD.k;return`<div class="qd-card"><h4>🩹 الخطط العلاجية — القدرات الكمية</h4><div class="qd-grid">${K.remedial.map(r=>`<div class="qd-mini red"><b>${r[0]}</b><div class="qd-tag">${r[1]}</div><p>${r[2]}</p></div>`).join('')}</div></div>
  <div class="qd-card"><h4>🚀 الخطط الإثرائية — القدرات الكمية</h4><div class="qd-grid">${K.enrich.map(r=>`<div class="qd-mini grn"><b>${r[0]}</b><div class="qd-tag">${r[1]}</div><p>${r[2]}</p></div>`).join('')}</div></div>
  <div class="qd-card"><h4>📖 الخطط — القدرات اللفظية</h4><div class="qd-grid">
-  <div class="qd-mini red"><b>الخطأ السياقي (٦٠٪)</b><p>تدريب علاجي على التمييز بين الكلمات المتقاربة، وقراءة الجملة كاملة وتحديد معناها العام قبل الاختيار.</p></div>
-  <div class="qd-mini red"><b>إكمال الجمل (٧٧٪)</b><p>تدريب على الدلالة الدقيقة وفهم العقود الزمنية، ومتابعة فردية للطالبات دون ٥٠٪.</p></div>
-  <div class="qd-mini grn"><b>التناظر والمفردة الشاذة (٨٨–٨٩٪)</b><p>إثراء بأسئلة المستوى العالي من «المرشد الذكي» وبنك أسئلة «استعد».</p></div></div></div>
+  <div class="qd-mini red"><b>الخطأ السياقي (٦٠٪)</b><p>التمييز بين الكلمات المتقاربة</p></div>
+  <div class="qd-mini red"><b>إكمال الجمل (٧٧٪)</b><p>الدلالة الدقيقة · متابعة فردية دون ٥٠٪</p></div>
+  <div class="qd-mini grn"><b>التناظر والمفردة الشاذة (٨٨–٨٩٪)</b><p>المرشد الذكي · بنك «استعد»</p></div></div></div>
  <div class="qd-card"><h4>🗓️ خطة المتابعة</h4><ol class="qd-ul">${K.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
  <div class="qd-links"><a class="qd-orig" href="https://nahidattar2.github.io/qudrat/khetat.html" target="_blank">🩹 متابعة تنفيذ الخطة العلاجية</a><a class="qd-orig" href="https://nahidattar2.github.io/qudrat/khitta.html" target="_blank">🎯 خطتي في القدرات (للطالبة)</a></div></div>`}
-function qdRes(){return`<div class="qd-card"><h4>📚 نماذج الأدلة ومصادر التدريب</h4><p class="qd-mut">يعتمد التدريب على مذكرتَي الكمي واللفظي من أكاديمية طويق.</p><div class="qd-list">${QD.res.map(r=>`<div class="qd-row"><span class="qd-ic">${r[0]}</span><div><b>${r[1]}</b><small>${r[2]}</small></div>${qdOrig(r[3],'فتح الأصل')}</div>`).join('')}</div></div>`}
-function qdEL(){return`<div class="qd-card"><h4>🏁 التدريب الإلكتروني بطريقة المسابقة — القدرات الكمية</h4><p class="qd-mut">في كل حصة تدريب: اختبار إلكتروني بتلميحات وتصحيح فوري ولوحة صدارة، بُني على مهارات مذكرة طويق.</p><div class="qd-list">${QD.elearn.map(r=>`<div class="qd-row"><span class="qd-ic">${r[0]}</span><div><b>${r[1]}</b><small>${r[2]}</small></div><a class="qd-orig" href="${r[3]}" target="_blank" rel="noopener">فتح ‹</a></div>`).join('')}</div></div>`}
+function qdRes(){return`<div class="qd-card"><h4>📚 نماذج الأدلة ومصادر التدريب</h4><div class="qd-list">${QD.res.map(r=>`<div class="qd-row"><span class="qd-ic">${r[0]}</span><div><b>${r[1]}</b></div>${qdOrig(r[3],'فتح الأصل')}</div>`).join('')}</div></div>`}
+function qdEL(){return`<div class="qd-card"><h4>🏁 التدريب الإلكتروني بطريقة المسابقة — القدرات الكمية</h4><p class="qd-mut">في كل حصة: اختبار بتلميحات وتصحيح فوري ولوحة صدارة</p><div class="qd-list">${QD.elearn.map(r=>`<div class="qd-row"><span class="qd-ic">${r[0]}</span><div><b>${r[1]}</b></div><a class="qd-orig" href="${r[3]}" target="_blank" rel="noopener">فتح ‹</a></div>`).join('')}</div></div>`}
 let QDNODE=null;
 function qdRender(){const el=document.getElementById('qdBody');if(!el)return;
   el.innerHTML=qdTabs()+({home:qdHome,k:qdK,l:qdL,en:qdEN,plans:qdPlans,res:qdRes,el:qdEL}[QDTAB]||qdHome)();}
@@ -715,7 +710,7 @@ function qudratView(s,sub){
   let h;const QR=(STATS||[]).filter(isQ);
   if(!sub){h=top('','الرئيسية',node.url)+`<h2>${esc(s.title)}</h2><p class="desc">${esc(s.desc)}</p>${statsBox('qd',{title:'التقرير الإحصائي لنتائج القدرات',rows:QR,group:'sub',groupLabel:'قسم'})}<div class="big-grid">${bigBtn('qudrat-q','🎯','نتائج القدرات','مبادرة «قفزة القدرات» · الإحصائيات والخطط والأدلة',true)}${bigBtn('qudrat-t','📘','نتائج التحصيلي',cnt(T)?lab(T):'العام القادم',cnt(T)>0)}</div></div>`}
   else if(sub==='q'){const rest=Q?{name:Q.name,url:Q.url,files:Q.files,folders:Q.folders.filter(f=>f!==K&&f!==L)}:null;
-    h=top('qudrat',esc(s.title),Q&&Q.url)+`<h2>نتائج القدرات — مبادرة «قفزة القدرات»</h2><p class="desc">برنامج تدريب القدرات الكمي واللفظي للصف الأول الثانوي ١٤٤٨هـ — أسبوع اختبار يليه أسبوع تدريب.</p><div id="qdBody"></div><div class="qd-sec"><h4 style="color:var(--p);margin:0 0 8px">📁 ملفات القسم في الدرايف</h4><div class="big-grid">${bigBtn('qudrat-qk','➗','القدرات الكمي',lab(K),cnt(K)>0)}${bigBtn('qudrat-ql','📝','القدرات اللفظي',lab(L),cnt(L)>0)}</div>${rest&&countFiles(rest)?'<div style="margin-top:18px">'+renderBody(rest,0,s)+'</div>':''}</div></div>`;app.innerHTML=h;qdRender();return}
+    h=top('qudrat',esc(s.title),Q&&Q.url)+`<h2>نتائج القدرات — مبادرة «قفزة القدرات»</h2><div id="qdBody"></div><div class="qd-sec"><h4 style="color:var(--p);margin:0 0 8px">📁 ملفات القسم في الدرايف</h4><div class="big-grid">${bigBtn('qudrat-qk','➗','القدرات الكمي',lab(K),cnt(K)>0)}${bigBtn('qudrat-ql','📝','القدرات اللفظي',lab(L),cnt(L)>0)}</div>${rest&&countFiles(rest)?'<div style="margin-top:18px">'+renderBody(rest,0,s)+'</div>':''}</div></div>`;app.innerHTML=h;qdRender();return}
   else if(sub==='qk'||sub==='ql'){const F=sub==='qk'?K:L;h=top('qudrat-q','نتائج القدرات',F&&F.url)+`<h2>القدرات ${sub==='qk'?'الكمي':'اللفظي'}</h2>${statsBox('qd'+sub,{title:'إحصاءات القدرات '+(sub==='qk'?'الكمي':'اللفظي')+' حسب الفصول',rows:QR.filter(r=>/كمي|لفظي/.test(r.sub)?(sub==='qk'?/كمي/.test(r.sub):/لفظي/.test(r.sub)):false),group:'cls',trend:1})}${body(F)}${sub==='qk'&&s.links?extrasOf({links:s.links}):''}</div>`}
   else{h=top('qudrat',esc(s.title),T&&T.url)+`<h2>نتائج التحصيلي</h2>${T&&cnt(T)?renderBody(T,0,s):'<div class="note">اختبار التحصيلي: يبدأ توثيقه في العام الدراسي القادم بإذن الله.</div>'}</div>`}
   app.innerHTML=h;
