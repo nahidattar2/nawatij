@@ -609,7 +609,7 @@ const QD={
     {d:'٣١ أكتوبر – ٩ نوفمبر',t:'تدريبات الفترة الأولى (لفظي)',s:'٤ مهارات · ٤١–٤٧ طالبة',st:'done'},
     {d:'جمادى الآخرة',t:'اختبار القدرات الكمي (١)',s:'٢٠ سؤالًا · ٥٢ طالبة · ٦٥٪',st:'done'},
     {d:'الأسبوع القادم',t:'اختبار أكاديمية طويق',s:'قدرات + تحصيلي · مرتان في الفصل',st:'next'}],
-  team:{k:'ناهد علي عطار · سهام الزهراني · أفنان الشريف',l:'مسفرة إبراهيم المتعاني · سحر الحارثي · وفاء هزازي'},
+  team:{k:'ناهد عطار · أفنان الشريف · سهام الزهراني',l:'مسفرة المتعاني · سحر الحارثي · وفاء الهزازي'},
   k:{
     tests:[
       {n:'الاختبار التشخيصي',sub:'٢٠ سؤالًا · ٢٥ دقيقة · ١٢ و١٤ أكتوبر ٢٠٢٦م',took:'55 / 57',avg:'12.3',pct:62,file:'1yPXMP6VPIQxQkAhepeJ1OhK2Bv-8rHcq',
@@ -632,7 +632,7 @@ const QD={
       ['العمل المشترك والمقارنات','١٩ طالبة (اختبار ١)','معدلات العمل · مقارنة الكسور']],
     enrich:[['البيانات','٢٤ طالبة','الاحتمال المركّب · التمثيلات المعقدة'],['المتميزات','٩ طالبات','أسئلة المستوى العالي · قيادة المجموعات']],
     steps:['١٠ دقائق كل حصة على أضعف مهارة','إعادة القياس كل أسبوعين','متابعة فردية دون ١٢ درجة','المتقنات يقدن المجموعات']},
-  l:{team:'مسفرة إبراهيم المتعاني · سحر الحارثي · وفاء هزازي',file:'1LRrjVoS7k5eYLExt23J9XIqFBLWeNKMi',diag:'1D1iQkVGAMS-CA4bS0tkJAUh6cvobJgpf',
+  l:{team:'مسفرة المتعاني · سحر الحارثي · وفاء الهزازي',file:'1LRrjVoS7k5eYLExt23J9XIqFBLWeNKMi',diag:'1D1iQkVGAMS-CA4bS0tkJAUh6cvobJgpf',
     skills:[
       {n:'التناظر اللفظي',took:47,pct:89,full:25,hi:94,lo:81,note:'يُعزَّز: علاقة «مرحلة واكتمال»'},
       {n:'المفردة الشاذة',took:43,pct:88,full:20,hi:93,lo:81,note:'يُعزَّز: التمييز بين الأماكن والأنشطة'},
@@ -666,7 +666,7 @@ function qdHome(){const K=QD.k.tests;return`
   <div class="qd-card"><h4>📈 مؤشر الأثر (الكمي)</h4>${QD.k.impact.map(x=>`<div class="qd-imp"><span>${x[0]}</span><div><i style="width:${x[1]}%"></i><i class="b" style="width:${x[2]}%"></i></div><b>${x[1]}٪ ← ${x[2]}٪ <em>(+${x[2]-x[1]})</em></b></div>`).join('')}<div class="qd-leg"><span><em style="background:#c9bdf0"></em>التشخيصي</span><span><em style="background:#5b2fc0"></em>الاختبار (١)</span></div></div>
   <div class="qd-card"><h4>🎯 الخلاصة</h4><div class="qd-chips"><span class="g">✅ أقوى: البيانات ٨٣٪ · التناظر اللفظي ٨٩٪</span><span class="r">⚠️ أضعف: الحساب ٤٨٪ · الخطأ السياقي ٦٠٪</span><span>🌟 ٩ متميزات في الكمي</span><span>🩹 خطة علاجية وإثرائية لكل مجال</span></div></div>
  </div>
- <div class="qd-card qd-team"><h4>👥 فريق المبادرة «قفزة القدرات»</h4><div><b>الكمي:</b> ${QD.team.k}</div><div><b>اللفظي:</b> ${QD.team.l}</div></div>`}
+ <div class="qd-card qd-team"><h4>👥 مدربات «قفزة القدرات»</h4><div><b>الكمي:</b> ${QD.team.k}</div><div><b>اللفظي:</b> ${QD.team.l}</div></div>`}
 function qdK(){return QD.k.tests.map(t=>`<div class="qd-card"><div class="qd-h"><h4>➗ ${t.n}</h4>${qdOrig(t.file,'التحليل الأصلي في الدرايف')}</div><p class="qd-mut">${t.sub}</p>
  <div class="qd-kpis sm"><div class="qd-kpi"><b>${t.took}</b><small>أدّين الاختبار</small></div><div class="qd-kpi"><b>${t.avg} / 20</b><small>متوسط الدرجة</small></div><div class="qd-kpi"><b>${t.pct}٪</b><small>الأداء العام</small></div></div>
  <div class="qd-2"><div>${t.dom?`<h5>نسبة الإتقان في كل مجال</h5>${t.dom.map(d=>qdBar(d[0],d[1])).join('')}`:''}<h5>مقارنة الفصول</h5>${t.cls.map(c=>qdBar(c[0]+' <small>('+c[1]+')</small>',c[2])).join('')}</div>
