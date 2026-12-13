@@ -762,7 +762,7 @@ function statsRender(id){const c=PANELS[id];
   const notes=[...new Set(cur.map(r=>r.note).filter(Boolean))];
   const k1=c.group==='cls'?`<div><b>${grpRows.length||1}</b><span>فصول</span></div>`:`<div><b>${grpRows.length}</b><span>مواد</span></div>`;
   return`<div class="stp">${head}${chips}${notes.length?`<div class="st-note">${notes.map(esc).join(' · ')}</div>`:''}
-  <div class="st-k">${k1}<div><b>${A.N}</b><span>طالبة مختبرة</span></div><div><b>${A.avg.toFixed(1)}٪</b><span>متوسط التحصيل</span>${gain}</div><div><b class="g">${top}</b><span>ممتاز وجيد جدًا</span></div><div><b class="g">${pass}</b><span>نسبة النجاح (نصف الدرجة فأكثر)</span></div><div><b class="r">${low}</b><span>بحاجة إلى علاج (ضعيف)</span></div></div>
+  <div class="st-k">${k1}<div><b>57</b><span>عدد الطالبات</span>${c.group==='cls'&&A.N<57?`<small class="st-sub">اختُبرت ${A.N}</small>`:''}</div><div><b>${A.avg.toFixed(1)}٪</b><span>متوسط التحصيل</span>${gain}</div><div><b class="g">${top}</b><span>ممتاز وجيد جدًا</span></div><div><b class="g">${pass}</b><span>نسبة النجاح (نصف الدرجة فأكثر)</span></div><div><b class="r">${low}</b><span>بحاجة إلى علاج (ضعيف)</span></div></div>
   <div class="st-g"><div class="st-d"><div class="dn" style="background:${donut}"><span><b>${A.avg.toFixed(0)}٪</b>المتوسط</span></div><div class="st-lg">${LV.map((l,i)=>`<span><i style="background:${l[1]}"></i>${l[0]} <b>${A.G[i]}</b></span>`).join('')}</div></div>
   <div class="st-rows"><div class="st-cap">توزيع المستويات ومتوسط التحصيل لكل ${c.group==='cls'?'فصل':(c.groupLabel||'مادة')}</div>${bars||'<div class="st-empty">—</div>'}</div></div>${trend}${ins}</div>`}
 function plansBox(title,rows){
