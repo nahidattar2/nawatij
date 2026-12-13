@@ -583,8 +583,8 @@ function sectionView(s,tIdx,sub){
     const list=fs=>fs.length?`<div class="flist">${fs.slice().sort((x,y)=>(y.date||'').localeCompare(x.date||'')).map(f=>fileRow(f)).join('')}</div>`:'<div class="wait-txt">⏳ قيد الاستكمال</div>';
     if(sub==='p'){app.innerHTML=back(base,T)+`${driveLink(S.P&&S.P.url)}</div><h2>الخطط العلاجية والإثرائية</h2><p class="desc">${T}</p>${plansBox('إحصاءات تنفيذ الخطط العلاجية',PR)}${list(S.plans)}</div>`;return}
     if(sub&&sub[0]==='a'&&sub.length>1){const x=S.tests[+sub.slice(1)];if(!x){go(base+'-a');return}
-      app.innerHTML=back(base+'-a','تحليل الاختبارات')+`${driveLink(x.folder&&x.folder.url)}</div><h2>تحليل اختبار ${x.t==='النهائي'?'النهائي':x.t}</h2><p class="desc">${T}</p>${statsBox(base+'a'+sub.slice(1),{title:'إحصاءات '+(x.t==='النهائي'?'الاختبار النهائي':x.t)+' حسب الفصول',rows:SR,group:'cls',fixed:x.t,tests:TORD})}${list(x.files)}</div>`;return}
-    if(sub==='a'){app.innerHTML=back(base,T)+`${driveLink(S.A&&S.A.url)}</div><h2>تحليل الاختبارات</h2><p class="desc">${T}</p>${statsBox(base+'an',{title:'مقارنة نتائج الاختبارات',rows:SR,group:'cls',tests:TORD,allTests:TORD,trend:1,links:t.name})}<div class="big-grid">${S.tests.map((x,k)=>bigBtn(base+'-a'+k,x.files.length?'✅':'⏳',x.t,x.files.length?x.files.length+' ملف':'قيد الاستكمال',x.files.length>0)).join('')}</div></div>`;return}
+      app.innerHTML=back(base+'-a','تحليل الاختبارات')+`${driveLink(x.folder&&x.folder.url)}</div><h2>تحليل اختبار ${x.t==='النهائي'?'النهائي':x.t}</h2><p class="desc">${T}</p>${statsBox(base+'a'+sub.slice(1),{title:'إحصاءات '+(x.t==='النهائي'?'الاختبار النهائي':x.t)+' حسب الفصول',rows:SR,group:'cls',fixed:x.t,tests:TORD,links:t.name})}${SUBJ_LINKS_HAS(t.name,x.t)?'':list(x.files)}</div>`;return}
+    if(sub==='a'){app.innerHTML=back(base,T)+`${driveLink(S.A&&S.A.url)}</div><h2>تحليل الاختبارات</h2><p class="desc">${T}</p>${statsBox(base+'an',{title:'مقارنة نتائج الاختبارات',rows:SR,group:'cls',tests:TORD,allTests:TORD,trend:1,links:t.name})}<div class="big-grid">${S.tests.map((x,k)=>{const n=x.files.length||linkN(t.name,x.t);return bigBtn(base+'-a'+k,n?'✅':'⏳',x.t,n?n+' ملف':'قيد الاستكمال',n>0)}).join('')}</div></div>`;return}
     h+=`${driveLink(t.url)}</div><h2>${T}</h2>
       <p class="desc">اكتمال الشواهد: ${S.pct}% · ${countFiles(t)} ملف</p><div class="bar" style="margin-bottom:18px"><i style="width:${S.pct}%"></i></div>${statsBox(base,{title:'التقرير الإحصائي لمستويات طالبات المادة',rows:SR,group:'cls',tests:TORD,allTests:TORD,trend:1,links:t.name})}${subjBtns(s.key,tIdx,S)}</div>`;
     app.innerHTML=h;return;
@@ -798,6 +798,10 @@ function supportSummary(s,node){const C=CHECK[s.key];if(!C)return'';
 /* ---------- أزرار تقارير إضافية بجانب التقرير الإحصائي لكل مادة ---------- */
 const DRV=id=>'https://drive.google.com/file/d/'+id+'/view';
 const SUBJ_LINKS={'رياضيات':[
+ ['📊','تحليل اختبار التبرير والبرهان',DRV('1eIsdBgWrJau07xA_yMdHL0BMZIP_dQ7M'),'الفترة الأولى'],
+ ['📊','تحليل اختبار التوازي والتعامد',DRV('1EPJN8O96Kklxrla0sCJpttE7P8wDS5pk'),'الفترة الأولى'],
+ ['🎯','الخطة العلاجية الفردية – التبرير والبرهان',DRV('14Xcbhis-cZLU_dOdwyQBq0kixYMvFeo4'),'الفترة الأولى'],
+ ['🎯','الخطة العلاجية الفردية – التوازي والتعامد',DRV('1GPStKWOB--0uSlgVb9_bh9nwvqz9fRw7'),'الفترة الأولى'],
  ['🧠','تصنيف بلوم – اختبار التبرير والبرهان','#bloom1','الفترة الأولى'],
  ['🧠','تصنيف بلوم – اختبار التوازي والتعامد','#bloom2','الفترة الأولى'],
  ['✅','اجتياز الخطة العلاجية – التبرير والبرهان','#mplan1','الفترة الأولى'],
@@ -806,6 +810,8 @@ const SUBJ_LINKS={'رياضيات':[
  ['🎯','الخطة العلاجية الفردية – أولى ١',DRV('18TmZGyV-JRqNOCRDnrdMMDs5V0lu0-uh'),'الفترة الثانية'],
  ['🎯','الخطة العلاجية الفردية – أولى ٢',DRV('1SgAefmS6PAnhFaSHYxob5D2-_a0EyBdW'),'الفترة الثانية'],
  ['🎯','الخطة العلاجية الفردية – أولى ٣',DRV('19Ythb1CEmytlEggikPv-8s9C6XTYFoM4'),'الفترة الثانية']]};
+function linkN(name,T){const k=Object.keys(SUBJ_LINKS).find(k=>subjMatch(name,k));return k?SUBJ_LINKS[k].filter(x=>x[3]===T).length:0}
+function SUBJ_LINKS_HAS(name,T){const k=Object.keys(SUBJ_LINKS).find(k=>subjMatch(name,k));return!!k&&SUBJ_LINKS[k].some(x=>x[3]===T)}
 function subjLinks(name,T){const k=Object.keys(SUBJ_LINKS).find(k=>subjMatch(name,k));if(!k)return'';
   const L=SUBJ_LINKS[k].filter(x=>!T||!x[3]||x[3]===T);if(!L.length)return'';
   return`<div class="sl-grid">${L.map(([i,t,u])=>u[0]==='#'?`<a class="sl-btn" href="${u}" onclick="event.preventDefault();go('${u.slice(1)}')"><span>${i}</span><b>${esc(t)}</b></a>`:`<a class="sl-btn" href="${u}" target="_blank" rel="noopener"><span>${i}</span><b>${esc(t)}</b></a>`).join('')}</div>`}
