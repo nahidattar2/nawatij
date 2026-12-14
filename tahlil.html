@@ -115,17 +115,17 @@ html,body{overflow-x:hidden}.sheet,.sec,.card{min-width:0;max-width:100%}
 <section id="s1">
  <div class="card"><h2>بيانات الاختبار</h2>
   <div class="grid">
-   <label>المادة<select id="sub" onchange="fillTch()"></select></label>
-   <label>اسم المعلمة<select id="tch"></select></label>
-   <label>الاختبار<select id="test"><option>الاختبار التشخيصي</option><option>اختبار الفترة الأولى</option><option>اختبار الفترة الثانية</option><option>الاختبار النهائي</option><option>تقويم قصير</option></select></label>
+   <label>المادة<select id="sub" onchange="fillTch();switchTest();markSaved()"></select></label>
+   <label>اسم المعلمة<select id="tch" onchange="switchTest();markSaved()"></select></label>
+   <label>الاختبار<select id="test" onchange="switchTest();markSaved()"><option>الاختبار التشخيصي</option><option>اختبار الفترة الأولى</option><option>اختبار الفترة الثانية</option><option>الاختبار النهائي</option><option>تقويم قصير</option></select></label>
    <label>الدرجة الكلية<input id="tot" type="number" min="1" value="20"></label>
    <label>تاريخ الاختبار (هجري)<input id="dt" type="hidden"><span class="hd3"><select id="hd" onchange="setDt()"></select><select id="hm" onchange="setDt()"></select><select id="hy" onchange="setDt()"></select></span></label>
    <label>الصف<select id="grade"><option>الأول الثانوي</option><option disabled>الثاني الثانوي (لا يوجد بالمدرسة)</option><option disabled>الثالث الثانوي (لا يوجد بالمدرسة)</option></select></label>
   </div></div>
  <div class="card">
-  <div id="classes"></div>
-  <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح جميع البيانات؟')){localStorage.removeItem(KEY);location.reload()}">مسح الكل</button></div>
-  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٣٤)</span></div>
+  <div id="svnote" style="display:none;background:#eefaf3;border:1.5px solid #9ed9b8;color:#17663f;border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:700;font-size:14px"></div><div id="classes"></div>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="addClass()">＋ إضافة فصل</button><button class="btn red" onclick="if(confirm('مسح درجات «'+$('test').value+'» فقط؟ (درجات الاختبارات الأخرى تبقى محفوظة)')){const A=arch();delete A[CURK];localStorage.setItem(AKEY,JSON.stringify(A));CURK=null;S.classes=S.classes.map(c=>({cls:c.cls,rows:c.rows.map(r=>[r[0],''])}));S.skills=[{sk:'',st:[]}];S.enr=[];S.pt=[];S.follow={};renderClasses();CURK=tkey();save();markSaved()}">مسح درجات هذا الاختبار</button></div>
+  <div class="note">تُحفظ البيانات تلقائيًا على هذا الجهاز فقط، ولا تُرسل إلى أي جهة. <span style="opacity:.6">(الإصدار ٣٥)</span></div>
  </div>
  <div class="row noprint"><button class="btn" onclick="tab(2)">عرض التحليل ←</button></div>
 </section>
@@ -163,7 +163,18 @@ function num(v){v=String(v??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨
 const SUBJ={'الرياضيات':['ناهد علي عطار'],'الكيمياء':['أفنان الشريف'],'الأحياء':['أريج العبادي'],'اللغة الإنجليزية':['أشواق عبد الحليم'],'القرآن الكريم وتفسيره':['وفاء هزازي'],'الكفايات اللغوية':['مسفرة المدعاني'],'التفكير الناقد':['سحر الحارثي','سهام الزهراني'],'البايثون':['غرام بدرون','أروى رضوي'],'الأمن السيبراني':['غرام بدرون']};
 function fillSub(){$('sub').innerHTML='<option value="">— اختاري المادة —</option>'+Object.keys(SUBJ).map(k=>`<option>${k}</option>`).join('')}
 function fillTch(keep){const l=SUBJ[$('sub').value]||[];$('tch').innerHTML=(l.length>1||!l.length?'<option value="">— اختاري اسمك —</option>':'')+l.map(t=>`<option>${t}</option>`).join('');if(keep&&l.includes(keep))$('tch').value=keep;save()}
-function save(){['sub','tch','test','tot','dt','grade','thrR','thrE','dur'].forEach(k=>S[k]=$(k).value);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const AKEY='nawatij_tahlil_arch';const PT=['classes','skills','enr','pt','follow','tot','dt','thrR','thrE','dur'];let CURK=null;
+function arch(){try{return JSON.parse(localStorage.getItem(AKEY)||'{}')}catch(e){return{}}}
+function tkey(){return[$('sub').value,$('tch').value,$('test').value].join('|')}
+function save(){['sub','tch','test','tot','dt','grade','thrR','thrE','dur'].forEach(k=>S[k]=$(k).value);try{localStorage.setItem(KEY,JSON.stringify(S));
+  if(CURK&&$('sub').value&&$('tch').value){const A=arch(),o={};PT.forEach(k=>o[k]=S[k]);o.at=Date.now();A[CURK]=o;localStorage.setItem(AKEY,JSON.stringify(A))}}catch(e){}if(CURK)markSaved()}
+function switchTest(){const nk=tkey();if(nk===CURK)return;save();CURK=nk;const o=arch()[nk];
+  if(o){PT.forEach(k=>{if(o[k]!==undefined)S[k]=JSON.parse(JSON.stringify(o[k]))});['tot','thrR','thrE','dur'].forEach(k=>{if(o[k]!=null)$(k).value=o[k]});if(o.dt){$('dt').value=o.dt;fillDt()}}
+  else{S.classes=S.classes.map(c=>({cls:c.cls,rows:c.rows.map(r=>[r[0],''])}));S.skills=[{sk:'',st:[]}];S.enr=[];S.pt=[];S.follow={}}
+  save();renderClasses();showSaved(!!o)}
+function markSaved(){const L=savedList();[...$('test').options].forEach(o=>{const b=o.value||o.text.replace(/ ✓$/,'');o.value=b;o.text=b+(L.includes(b)?' ✓':'')})}
+function showSaved(had){const n=$('svnote');if(!n)return;const t=$('test').value;n.textContent=had?'✓ ظهرت درجات «'+t+'» المحفوظة سابقًا':'«'+t+'»: صفحة جديدة — الدرجات تُحفظ تلقائيًا لهذا الاختبار';n.style.display='block';clearTimeout(n._t);n._t=setTimeout(()=>n.style.display='none',5000)}
+function savedList(){const A=arch(),k=[$('sub').value,$('tch').value].join('|')+'|';return Object.keys(A).filter(x=>x.startsWith(k)&&A[x].classes&&A[x].classes.some(c=>c.rows.some(r=>String(r[1]).trim()))).map(x=>x.split('|')[2])}
 function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
   fillSub();if(S.sub&&!SUBJ[S.sub])S.sub='';if(S.grade&&S.grade!=='الأول الثانوي')S.grade='الأول الثانوي';
   ['sub','test','tot','dt','grade','thrR','thrE','dur'].forEach(k=>{if(S[k]!=null)$(k).value=S[k]});fillTch(S.tch);if(/^\d{4}-\d\d-\d\d$/.test($('dt').value)&&+$('dt').value.slice(0,4)>1900)$('dt').value='';fillDt()}
@@ -284,7 +295,7 @@ function _rP(){const{T,all}=data();const R=+$('thrR').value||65,E=+$('thrE').val
 function tog(arr,v,on){const i=arr.indexOf(v);if(on&&i<0)arr.push(v);if(!on&&i>=0)arr.splice(i,1);save();if(document.getElementById('s3').style.display!=='none')renderPlan()}
 function tab(n){[1,2,3].forEach(i=>{$('s'+i).style.display=i===n?'':'none';$('t'+i).classList.toggle('on',i===n)});if(n===2)renderReport();if(n===3)renderPlan();window.scrollTo(0,0)}
 function printPart(w){tab(w==='r'?2:3);setTimeout(()=>window.print(),300)}
-load();S.classes=S.classes.filter(c=>CLS.includes(c.cls));if(!S.classes.length)S.classes=[{cls:'أولى ١',rows:[]}];renderClasses();
+load();S.classes=S.classes.filter(c=>CLS.includes(c.cls));if(!S.classes.length)S.classes=[{cls:'أولى ١',rows:[]}];renderClasses();CURK=tkey();save();markSaved();
 S.classes.forEach((c,i)=>{if(!c.rows.some(r=>r[0].trim()))setTimeout(()=>fillNames(i),300*(i+1))});
 </script>
 </body></html>
