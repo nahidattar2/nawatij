@@ -880,8 +880,12 @@ window.addEventListener('hashchange',route);
 async function load(fresh){
   if(CONFIG.scriptUrl){
     app.innerHTML='<div class="panel" style="text-align:center;color:#66767c">جارٍ تحميل أحدث الملفات من الدرايف…</div>';
-    try{const r=await fetch(CONFIG.scriptUrl+(fresh?'?fresh=1':''));const j=await r.json();ROOT=j.tree;UPDATED=j.updated;MODE='live';ERR=''}
-    catch(e){ERR='تعذّر الاتصال بالدرايف الآن — تُعرض روابط المجلدات مباشرة.';MODE=SECS.some(s=>s.fid)?'embed':'demo';if(MODE==='demo')ROOT=demo()}
+    const get=async()=>{const r=await fetch(CONFIG.scriptUrl+(fresh?'?fresh=1':''));const j=await r.json();if(!j||!j.tree)throw 0;return j};
+    let j=null;for(let i=0;i<3&&!j;i++){try{j=await get()}catch(e){await new Promise(z=>setTimeout(z,1500*(i+1)))}}
+    if(j){ROOT=j.tree;UPDATED=j.updated;MODE='live';ERR='';try{localStorage.setItem('nawatij_tree',JSON.stringify({tree:j.tree,updated:j.updated}))}catch(e){}}
+    else{let c=null;try{c=JSON.parse(localStorage.getItem('nawatij_tree')||'null')}catch(e){}
+      if(c&&c.tree){ROOT=c.tree;UPDATED=c.updated;MODE='live';ERR='تعذّر الاتصال بالدرايف الآن — تُعرض آخر نسخة محفوظة.'}
+      else{ERR='تعذّر الاتصال بالدرايف الآن — اضغطي «تحديث الآن» بعد قليل.';MODE=SECS.some(s=>s.fid)?'embed':'live';ROOT=MODE==='live'?{name:'',folders:[],files:[]}:null}}
   } else if(SECS.some(s=>s.fid))MODE='embed';
   else{MODE='demo';ROOT=demo()}
   for(const k in BYID)delete BYID[k];if(ROOT)index(ROOT);
