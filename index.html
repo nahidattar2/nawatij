@@ -731,7 +731,30 @@ async function loadStats(){if(!CONFIG.statsSheet)return;
     STATS=a.map(r=>({sec:norm(r['القسم']||''),sub:String(r['المادة']||'').trim(),test:String(r['الاختبار']||'').trim(),cls:String(r['الفصل']||'').trim()||'الكل',n:nz(r['عدد الطالبات']),avg:nz(r['متوسط التحصيل٪']),g:LV.map(l=>nz(r[l[0]]!=null&&r[l[0]]!==''?r[l[0]]:r[l[0].replace('ً','')])),note:r['ملاحظة']||''})).filter(r=>r.sub&&r.test&&r.n);
     PLANS=b.map(r=>({sec:norm(r['القسم']||''),sub:String(r['المادة']||'').trim(),test:String(r['الاختبار']||'').trim(),tg:nz(r['الطالبات المستهدفات']),ex:nz(r['نفّذن الخطة']),at:nz(r['عدد المحاولات']),ms:nz(r['نسبة إتقان المهارات بعد العلاج٪']),note:r['ملاحظة']||''})).filter(r=>r.sub);
   }catch(e){STATS=STATS||[];PLANS=PLANS||[];STERR=true}
+  try{await applyGradeFixes()}catch(e){}
   if(ROOT||MODE)route();}
+/* ---------- تعديل الدرجات بعد مراجعة ملاحظات الطالبات (لوحة الملاحظات في nahidattar2.github.io/11) ----------
+   كل «تستحق التعديل» تعتمده المعلمة يضيف درجة السؤال إلى درجة الطالبة، فيتحدّث هنا متوسط التحصيل وتوزيع المستويات
+   في صف الرياضيات للاختبار المقابل (الفصل وصف «الكل»). */
+const FIX_API='https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec';
+const FIX_TESTS={'المثلثات المتطابقة':{sub:'رياضيات',test:'الفترة الثانية',total:20}};
+function fixJsonp(u){return new Promise((ok,no)=>{const cb='fx'+Math.random().toString(36).slice(2),sc=document.createElement('script');const t=setTimeout(()=>{delete window[cb];sc.remove();no('t')},15000);window[cb]=d=>{clearTimeout(t);delete window[cb];sc.remove();ok(d)};sc.onerror=()=>{clearTimeout(t);no('e')};sc.src=u+'&callback='+cb+'&_='+Date.now();document.head.appendChild(sc)})}
+const fixLv=p=>p>=90?0:p>=80?1:p>=65?2:p>=50?3:4;
+const clsDig=c=>{const m=String(c||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).match(/(\d)\s*$|(\d)/);return m?(m[1]||m[2]):''};
+async function applyGradeFixes(){if(!STATS||!STATS.length)return;
+  const d=await fixJsonp(FIX_API+'?tab='+encodeURIComponent('ملاحظات الطالبات'));
+  const rows=(d.rows||[]).filter(r=>r['النوع']==='قرار'&&FIX_TESTS[r['الاختبار']]);
+  const last={},info={};rows.forEach(r=>{last[r['رقم الملاحظة']]=r;const k=r['الاختبار']+'|'+norm(r['اسم الطالبة']);const I=info[k]=info[k]||{t:r['الاختبار'],cls:'',base:null};
+    if(r['الفصل'])I.cls=r['الفصل'];if(r['الدرجة الأصلية']!==''&&r['الدرجة الأصلية']!=null)I.base=nz(r['الدرجة الأصلية'])});
+  const qs={};Object.values(last).forEach(r=>{if(r['القرار']!=='عُدّلت')return;const k=r['الاختبار']+'|'+norm(r['اسم الطالبة']);(qs[k]=qs[k]||new Set()).add(String(r['السؤال']))});
+  Object.keys(qs).forEach(k=>{const I=info[k];if(!I||I.base==null)return;const F=FIX_TESTS[I.t],add=Math.min(qs[k].size,F.total-I.base);if(add<=0)return;
+    const p0=I.base/F.total*100,p1=(I.base+add)/F.total*100,dg=clsDig(I.cls);
+    STATS.forEach(r=>{if(!isAch(r)||!subjMatch(r.sub,F.sub)&&!subjMatch(F.sub,r.sub)||r.test!==F.test||!r.n)return;
+      if(r.cls!=='الكل'&&clsDig(r.cls)!==dg)return;
+      r.avg=Math.round((r.avg+(p1-p0)/r.n)*100)/100;
+      if(r.g.some(Boolean)){const a=fixLv(p0),b=fixLv(p1);if(a!==b&&r.g[a]>0){r.g[a]--;r.g[b]++}}
+      r.fixed=(r.fixed||0)+1});});
+}
 const isAch=r=>/تحصيل/.test(r.sec)&&!/قدرات/.test(r.sec),isQ=r=>/قدرات/.test(r.sec);
 const subjMatch=(folderName,sub)=>{const a=norm(folderName),b=norm(sub);return!!b&&(a.startsWith(b)||a.split(/[-–]/)[0].trim()===b)};
 function testsOf(rows){const t=[...new Set(rows.map(r=>r.test))];return t.sort((a,b)=>{const i=TORD.indexOf(a),j=TORD.indexOf(b);return(i<0?99:i)-(j<0?99:j)})}
